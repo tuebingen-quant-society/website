@@ -1,13 +1,13 @@
 export const alumniCopy = {
   de: {
     title: "Tübinger Alumni in der Quant-Branche",
-    intro: "Von Tübingen zu systematischer Anlage, quantitativer Forschung und Energiehandel. Sechs Karrierewege aus Physik, Informatik und Wirtschaftswissenschaft.",
+    intro: "Von Tübingen zu systematischer Anlage, quantitativer Forschung und Energiehandel. Sieben Karrierewege aus Physik, Informatik und Wirtschaftswissenschaft.",
     article: "Was Tübingen für Quant-Karrieren stark macht",
     articleSlug: "warum-tuebingen-fuer-quant-karrieren",
   },
   en: {
     title: "Tübingen alumni in quantitative finance",
-    intro: "From Tübingen to systematic investing, quantitative research and energy trading. Six career paths across physics, computer science and economics.",
+    intro: "From Tübingen to systematic investing, quantitative research and energy trading. Seven career paths across physics, computer science and economics.",
     article: "Why Tübingen is competitive for quant careers",
     articleSlug: "from-tuebingen-to-quantitative-finance",
   },
@@ -82,5 +82,17 @@ export const alumniProfiles = [
       en: "Studied mathematics and economics in Tübingen. At OLZ, his work spans financial econometrics, portfolio management and risk management.",
     },
     sources: [{ label: "OLZ", href: "https://olz.ch/en/about-us/team/patrick-walker" }],
+  },
+  {
+    name: "Marco Bischoff, CFA",
+    role: { de: "Quantitative Analyst · UBS Asset Management", en: "Quantitative Analyst · UBS Asset Management" },
+    background: {
+      de: "Studierte Wirtschaftswissenschaft mit Schwerpunkt Banking & Finance in Tübingen. Heute arbeitet er bei UBS Asset Management im Team Quant Analytics & Research.",
+      en: "Studied economics and business administration in Tübingen, focusing on banking and finance. He now works in Quant Analytics & Research at UBS Asset Management.",
+    },
+    sources: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/marco-bischoff/" },
+      { label: { de: "Zur aktuellen Rolle", en: "Role announcement" }, href: "https://www.linkedin.com/feed/update/urn:li:activity:7469080740719210496/" },
+    ],
   },
 ];

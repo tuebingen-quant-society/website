@@ -120,6 +120,7 @@
 }
 
 .directory-card__title {
+  margin: 0;
   color: var(--ink);
   font-size: var(--fs-h3);
   font-weight: 600;
@@ -196,6 +197,10 @@
 
 .section--surface .directory-card {
   background-color: var(--paper);
+}
+
+#alumni-machine-learning {
+  scroll-margin-top: calc(var(--header-h) + var(--space-4));
 }
 
 .alumni-sources {

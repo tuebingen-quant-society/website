@@ -1,19 +1,32 @@
+import type { Locale } from "@/i18n";
+
+export type AlumniProfile = {
+  name: string;
+  role: Record<Locale, string>;
+  background: Record<Locale, string>;
+  sources: { label: string | Record<Locale, string>; href: string }[];
+};
+
 export const alumniCopy = {
   de: {
-    title: "Tübinger Alumni in der Quant-Branche",
-    intro: "Von Tübingen zu systematischer Anlage, quantitativer Forschung und Energiehandel. Sieben Karrierewege aus Physik, Informatik und Wirtschaftswissenschaft.",
+    title: "Tübinger Alumni",
+    quantTitle: "Quantitative Finance",
+    quantIntro: "Von Tübingen zu systematischer Anlage, quantitativer Forschung und Energiehandel. Sieben Karrierewege aus Physik, Informatik und Wirtschaftswissenschaft.",
+    machineLearningTitle: "Maschinelles Lernen",
     article: "Was Tübingen für Quant-Karrieren stark macht",
     articleSlug: "warum-tuebingen-fuer-quant-karrieren",
   },
   en: {
-    title: "Tübingen alumni in quantitative finance",
-    intro: "From Tübingen to systematic investing, quantitative research and energy trading. Seven career paths across physics, computer science and economics.",
+    title: "Tübingen alumni",
+    quantTitle: "Quantitative finance",
+    quantIntro: "From Tübingen to systematic investing, quantitative research and energy trading. Seven career paths across physics, computer science and economics.",
+    machineLearningTitle: "Machine learning",
     article: "Why Tübingen is competitive for quant careers",
     articleSlug: "from-tuebingen-to-quantitative-finance",
   },
 };
 
-export const alumniProfiles = [
+export const quantAlumniProfiles: AlumniProfile[] = [
   {
     name: "Max Amir Dieringer",
     role: { de: "Energiehandel · Citadel FlexPower", en: "Power trading · Citadel FlexPower" },
@@ -93,6 +106,52 @@ export const alumniProfiles = [
     sources: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/marco-bischoff/" },
       { label: { de: "Zur aktuellen Rolle", en: "Role announcement" }, href: "https://www.linkedin.com/feed/update/urn:li:activity:7469080740719210496/" },
+    ],
+  },
+];
+
+export const machineLearningAlumniProfiles: AlumniProfile[] = [
+  {
+    name: "Bernhard Schölkopf",
+    role: {
+      de: "Direktor · Max-Planck-Institut für Intelligente Systeme",
+      en: "Director · Max Planck Institute for Intelligent Systems",
+    },
+    background: {
+      de: "Machte sein Physikdiplom in Tübingen. Für seine Beiträge zu Kernelmethoden und kausalem Lernen erhielt er den ACM–AAAI Allen Newell Award.",
+      en: "Earned a physics diploma in Tübingen. He received the ACM–AAAI Allen Newell Award for work that includes contributions to kernel methods and causal learning.",
+    },
+    sources: [
+      { label: { de: "Lebenslauf", en: "CV" }, href: "https://people.tuebingen.mpg.de/bs/cv_bs_Jul2023.pdf" },
+      { label: "Max Planck", href: "https://www.mpg.de/390909/intelligent-systems-tuebingen-schoelkopf" },
+      { label: "AAAI", href: "https://aaai.org/2022-acm-aaai-allen-newell-award/" },
+    ],
+  },
+  {
+    name: "Stefanie Jegelka",
+    role: {
+      de: "Humboldt-Professorin · TU München",
+      en: "Humboldt Professor · Technical University of Munich",
+    },
+    background: {
+      de: "Schloss ihr Bioinformatikstudium in Tübingen mit einem Diplom ab. Sie erforscht die Grundlagen und die Optimierung neuronaler Netze für Graphen.",
+      en: "Earned a diploma in bioinformatics in Tübingen. Her research advances the theory and optimization of graph neural networks.",
+    },
+    sources: [
+      { label: { de: "Humboldt-Stiftung", en: "Humboldt Foundation" }, href: "https://www.humboldt-foundation.de/en/explore/newsroom/dossier-alexander-von-humboldt-professorship/stefanie-jegelka" },
+      { label: "TUM", href: "https://www.professoren.tum.de/jegelka-stefanie" },
+    ],
+  },
+  {
+    name: "Robert Geirhos",
+    role: { de: "Staff Research Scientist · Google DeepMind", en: "Staff Research Scientist · Google DeepMind" },
+    background: {
+      de: "Promovierte in Tübingen über visuelle Wahrnehmung in neuronalen Netzen. Für seine Forschung dazu, wann und warum diese Modelle scheitern, erhielt er den ELLIS PhD Award.",
+      en: "Completed his PhD in Tübingen on visual perception in neural networks. His research into when and why these models fail earned him the ELLIS PhD Award.",
+    },
+    sources: [
+      { label: { de: "Universität Tübingen", en: "University of Tübingen" }, href: "https://uni-tuebingen.de/en/university/news-and-publications/news/tuebingen-alumnus-robert-geirhos-receives-2023-ellis-phd-award/" },
+      { label: { de: "Eigene Website", en: "Personal website" }, href: "https://robertgeirhos.com/" },
     ],
   },
 ];

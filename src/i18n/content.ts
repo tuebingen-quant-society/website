@@ -110,7 +110,6 @@ export type SiteContent = {
   };
   plot: {
     ariaLabel: string;
-    hinweis: string;
   };
 };
 
@@ -230,7 +229,6 @@ export const content: Record<Locale, SiteContent> = {
     plot: {
       ariaLabel:
         "Simulierte Kursverläufe mit Startwert 100 über 126 Handelstage.",
-      hinweis: "Simulierte Kursverläufe über 126 Handelstage",
     },
   },
 
@@ -349,7 +347,6 @@ export const content: Record<Locale, SiteContent> = {
     plot: {
       ariaLabel:
         "Simulated price paths starting at 100 over 126 trading days.",
-      hinweis: "Simulated prices over 126 trading days",
     },
   },
 };

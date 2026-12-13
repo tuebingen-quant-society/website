@@ -28,7 +28,3 @@
   font-size: 17px;
   font-variant-numeric: tabular-nums;
 }
-
-.plot figcaption {
-  margin-top: var(--space-3);
-}

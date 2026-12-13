@@ -44,7 +44,6 @@ export function SignaturePlot({ locale }: { locale: Locale }) {
           <text key={price} x={width + 12} y={y(price)} dy="0.35em">{price}</text>
         ))}
       </svg>
-      <figcaption>{copy.hinweis}</figcaption>
     </figure>
   );
 }

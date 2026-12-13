@@ -6,7 +6,9 @@ import { AlumniSection } from "./alumni-section";
 import { ArticleCard } from "./article-card";
 import { SignInGlyph } from "./sign-in-glyph";
 import { CoreTeam } from "./core-team";
+import { MarketBackground } from "./market-background";
 import { SignaturePlot } from "./signature-plot";
+import { Ticker } from "./ticker";
 
 export async function HomePage({ locale }: { locale: Locale }) {
   const { hero, about, activities, open, partner, join } = content[locale];
@@ -21,6 +23,10 @@ export async function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
       <section className="hero" id="top" aria-labelledby="hero-headline">
+        <MarketBackground />
+        <div className="hero__glow hero__glow--a" aria-hidden="true" />
+        <div className="hero__glow hero__glow--b" aria-hidden="true" />
+        <div className="hero__scrim" aria-hidden="true" />
         <div className="hero__inner">
           <div className="hero__text">
             <h1 className="hero-headline" id="hero-headline">
@@ -41,6 +47,8 @@ export async function HomePage({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+
+      <Ticker locale={locale} />
 
       <section className="section" id="about" aria-labelledby="about-headline">
         <div className="section__inner about">
@@ -80,8 +88,6 @@ export async function HomePage({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
-
-      <AlumniSection locale={locale} />
 
       <section className="section" id="partner" aria-labelledby="partner-headline">
         <div className="section__inner">
@@ -144,6 +150,8 @@ export async function HomePage({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+
+      <AlumniSection locale={locale} />
     </>
   );
 }

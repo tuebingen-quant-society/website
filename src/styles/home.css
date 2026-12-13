@@ -4,8 +4,78 @@
 .hero {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(48px, 7vw, 108px);
+  min-height: min(calc(100svh - var(--header-h)), 880px);
+  display: flex;
+  align-items: center;
+  padding-block: var(--space-8);
   border-bottom: var(--border);
+}
+
+/* Fine terminal grid behind everything. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.4;
+  pointer-events: none;
+  /* The grid fades out toward the edges instead of ending abruptly. */
+  -webkit-mask-image: radial-gradient(120% 90% at 60% 40%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(120% 90% at 60% 40%, #000 40%, transparent 100%);
+}
+
+/* Aurora blobs: soft coral + cold blue glow drifting behind the content. */
+.hero__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.hero__glow--a {
+  width: 560px;
+  height: 560px;
+  top: -20%;
+  right: 2%;
+  background: radial-gradient(circle, var(--hero-glow-a), transparent 65%);
+  animation: hero-drift 18s ease-in-out infinite alternate;
+}
+
+.hero__glow--b {
+  width: 480px;
+  height: 480px;
+  bottom: -26%;
+  left: -10%;
+  background: radial-gradient(circle, var(--hero-glow-b), transparent 65%);
+  animation: hero-drift 24s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-48px, 36px, 0) scale(1.12);
+  }
+}
+
+/* Vignette + readability gradient over the canvas, under the content. */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      var(--paper) 0%,
+      var(--hero-scrim-strong) 36%,
+      var(--hero-scrim-soft) 72%,
+      var(--hero-scrim-edge) 100%
+    ),
+    linear-gradient(180deg, var(--hero-scrim-vertical), transparent 30%, transparent 68%, var(--paper));
+  pointer-events: none;
 }
 
 .hero__inner {
@@ -34,8 +104,18 @@
   margin-top: var(--space-7);
 }
 
+/* The chart panel gets a coral halo so it reads as the hero's second focus. */
 .hero__plot {
-  min-width: 0;
+  position: relative;
+}
+
+.hero__plot::before {
+  content: "";
+  position: absolute;
+  inset: -8% -6%;
+  background: radial-gradient(60% 60% at 50% 50%, var(--hero-halo), transparent 70%);
+  filter: blur(28px);
+  pointer-events: none;
 }
 
 @media (min-width: 960px) {

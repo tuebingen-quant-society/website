@@ -17,6 +17,12 @@ export type Aktivitaet = {
   geplant: boolean;
 };
 
+export type TickerItem = {
+  sym: string;
+  val: string;
+  dir: "up" | "down" | "flat";
+};
+
 export type SiteContent = {
   meta: {
     titel: string;
@@ -111,6 +117,12 @@ export type SiteContent = {
   plot: {
     ariaLabel: string;
   };
+  /**
+   * Ticker tape below the hero — purely decorative (aria-hidden) and
+   * intentionally tongue-in-cheek: no real prices, no financial claims.
+   * dir: "up" | "down" | "flat" controls color and arrow.
+   */
+  ticker: readonly TickerItem[];
 };
 
 export const content: Record<Locale, SiteContent> = {
@@ -230,6 +242,18 @@ export const content: Record<Locale, SiteContent> = {
       ariaLabel:
         "Simulierte Kursverläufe mit Startwert 100 über 126 Handelstage.",
     },
+    ticker: [
+      { sym: "PAPER-SESSION", val: "+1.00", dir: "up" },
+      { sym: "VORKENNTNISSE", val: "0.00 NÖTIG", dir: "flat" },
+      { sym: "NEUGIER", val: "+2.41", dir: "up" },
+      { sym: "KAFFEE", val: "−0.87", dir: "down" },
+      { sym: "P(MITMACHEN)", val: "→ 1", dir: "up" },
+      { sym: "σ(IDEEN)", val: "+3.14", dir: "up" },
+      { sym: "BACKTEST", val: "RUNNING", dir: "flat" },
+      { sym: "OVERFITTING", val: "−1.29", dir: "down" },
+      { sym: "SHARPE(TQS)", val: "+2.20", dir: "up" },
+      { sym: "TÜBINGEN·QUANT", val: "OPEN", dir: "up" },
+    ],
   },
 
   en: {
@@ -348,5 +372,17 @@ export const content: Record<Locale, SiteContent> = {
       ariaLabel:
         "Simulated price paths starting at 100 over 126 trading days.",
     },
+    ticker: [
+      { sym: "PAPER-SESSION", val: "+1.00", dir: "up" },
+      { sym: "PRIOR-KNOWLEDGE", val: "0.00 REQ.", dir: "flat" },
+      { sym: "CURIOSITY", val: "+2.41", dir: "up" },
+      { sym: "COFFEE", val: "−0.87", dir: "down" },
+      { sym: "P(JOINING)", val: "→ 1", dir: "up" },
+      { sym: "σ(IDEAS)", val: "+3.14", dir: "up" },
+      { sym: "BACKTEST", val: "RUNNING", dir: "flat" },
+      { sym: "OVERFITTING", val: "−1.29", dir: "down" },
+      { sym: "SHARPE(TQS)", val: "+2.20", dir: "up" },
+      { sym: "TÜBINGEN·QUANT", val: "OPEN", dir: "up" },
+    ],
   },
 };

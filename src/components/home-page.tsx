@@ -7,6 +7,7 @@ import { ArticleCard } from "./article-card";
 import { SignInGlyph } from "./sign-in-glyph";
 import { CoreTeam } from "./core-team";
 import { SignaturePlot } from "./signature-plot";
+import { Ticker } from "./ticker";
 
 export async function HomePage({ locale }: { locale: Locale }) {
   const { hero, about, activities, open, partner, join } = content[locale];
@@ -41,6 +42,8 @@ export async function HomePage({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+
+      <Ticker locale={locale} />
 
       <section className="section" id="about" aria-labelledby="about-headline">
         <div className="section__inner about">

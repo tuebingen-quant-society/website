@@ -17,6 +17,7 @@ import "@/styles/global.css";
 import "@/styles/header.css";
 import "@/styles/footer.css";
 import "@/styles/home.css";
+import "@/styles/ticker.css";
 import "@/styles/signature-plot.css";
 import "@/styles/legal.css";
 import "@/styles/members.css";

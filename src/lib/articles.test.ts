@@ -201,3 +201,16 @@ test("a translated article resolves to its version in each language", () => {
   // No translation declared: there is no version in the other language.
   assert.equal(articleIn(all, englishNote, "de"), null);
 });
+
+test("the archive and reading view share the supplied cover without a generated chart", () => {
+  const article = { ...note, preview: "/articles/derivatives.jpg" };
+  const card = renderToStaticMarkup(createElement(ArticleCard, { article, locale: "de" }));
+  const view = renderToStaticMarkup(
+    createElement(ArticleView, { article, locale: "de", Body: () => null }),
+  );
+  for (const html of [card, view]) {
+    assert.ok(html.includes('src="/articles/derivatives.jpg"'));
+    assert.doesNotMatch(html, /class="article-preview"/);
+  }
+  assert.equal(view.match(/<h1/g)?.length, 1);
+});

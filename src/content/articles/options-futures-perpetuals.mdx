@@ -26,15 +26,10 @@ export const meta = {
   lang: "en",
   translation: "optionen-futures-perpetuals",
   kind: "workshop",
+  preview: "/articles/derivatives.jpg",
   authors: ["Armin Burkhardt"],
   topics: ["Options", "Futures", "Perpetuals", "Crypto", "Arbitrage"],
 };
-
-_Dieser Workshop ist auch [auf Deutsch](/article/optionen-futures-perpetuals) verfügbar._
-
-Eight modules, each with a lab. At the top of every lab you will find missions;
-they tick themselves off once you have solved them. You need no prior knowledge
-beyond percentages.
 
 <Workshop
   id="derivatives-crypto"
@@ -58,6 +53,10 @@ beyond percentages.
 A derivative is a contract whose value depends on another price. The simplest
 one is the future: fix the price today, buy or sell later.
 
+<BasisLab lang="en" />
+
+<Details summary="Key terms">
+
 <Terms>
 
 - **Long and short** The buyer is long, the seller is short. Payment happens at expiry.
@@ -67,7 +66,7 @@ one is the future: fix the price today, buy or sell later.
 
 </Terms>
 
-<BasisLab lang="en" />
+</Details>
 
 <Takeaways title="In short">
 
@@ -122,6 +121,10 @@ is paid (cash settlement). Crypto futures on CME and Deribit settle in cash.
 An option is a right, not an obligation: you only buy or sell if it pays. That
 right costs a premium.
 
+<PayoffLab lang="en" />
+
+<Details summary="Key terms">
+
 <Terms>
 
 - **Call** The right to buy. Pays when the price ends above the strike.
@@ -131,7 +134,7 @@ right costs a premium.
 
 </Terms>
 
-<PayoffLab lang="en" />
+</Details>
 
 <Takeaways title="In short">
 
@@ -218,9 +221,16 @@ average the payoffs, discount.
 
 ## Perpetuals
 
-A perp is a future that never expires, and today the most traded product in
-crypto. With no expiry to pull it to the spot price, another mechanism takes
-over: funding.
+A perpetual has no expiry date. To keep its price close to spot, longs and shorts make regular payments to each other. This is called funding.
+
+<FundingLab lang="en" />
+
+High leverage is normal on perps, 50× and more. The stress test shows what that
+means.
+
+<LiquidationLab lang="en" />
+
+<Details summary="Key terms">
 
 <Terms>
 
@@ -231,12 +241,7 @@ over: funding.
 
 </Terms>
 
-<FundingLab lang="en" />
-
-High leverage is normal on perps, 50× and more. The stress test shows what that
-means.
-
-<LiquidationLab lang="en" />
+</Details>
 
 <Takeaways title="In short">
 

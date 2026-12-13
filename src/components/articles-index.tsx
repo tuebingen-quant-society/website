@@ -16,7 +16,6 @@ export function ArticlesIndex({ locale, page }: { locale: Locale; page: ArticleP
     <section className="section articles" aria-labelledby="articles-headline">
       <div className="section__inner">
         <header className="articles__head">
-          <p className="articles__eyebrow">{copy.eyebrow}</p>
           <h1 className="section-headline" id="articles-headline">
             {copy.headline}
           </h1>

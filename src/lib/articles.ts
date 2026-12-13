@@ -57,8 +57,8 @@ export type ArticleMeta = {
    * the translation instead of showing this text with a language note.
    */
   translation?: string;
-  /** Set to false when the article should use a text-only card and header. */
-  preview?: boolean;
+  /** Public cover path, false for text only, or omit for a generated figure. */
+  preview?: boolean | string;
   /** Drafts stay out of the listing, the sitemap and the routes (404). */
   draft?: boolean;
 };

@@ -26,15 +26,10 @@ export const meta = {
   lang: "de",
   translation: "options-futures-perpetuals",
   kind: "workshop",
+  preview: "/articles/derivatives.jpg",
   authors: ["Armin Burkhardt"],
   topics: ["Optionen", "Futures", "Perpetuals", "Krypto", "Arbitrage"],
 };
-
-_This workshop is also available [in English](/en/article/options-futures-perpetuals)._
-
-Acht Module, jedes mit einem Labor. Oben in jedem Labor stehen Aufgaben; sie
-haken sich selbst ab, sobald du sie gelöst hast. Vorwissen brauchst du keins
-außer Prozentrechnung.
 
 <Workshop
   id="derivate-krypto"
@@ -58,6 +53,10 @@ außer Prozentrechnung.
 Ein Derivat ist ein Vertrag, dessen Wert an einem anderen Preis hängt. Der
 einfachste ist der Future: Preis heute festlegen, kaufen oder verkaufen später.
 
+<BasisLab lang="de" />
+
+<Details summary="Begriffe nachschlagen">
+
 <Terms>
 
 - **Long und Short** Wer kauft, ist long; wer verkauft, ist short. Bezahlt wird erst bei Fälligkeit.
@@ -67,7 +66,7 @@ einfachste ist der Future: Preis heute festlegen, kaufen oder verkaufen später.
 
 </Terms>
 
-<BasisLab lang="de" />
+</Details>
 
 <Takeaways title="Kurz gesagt">
 
@@ -123,6 +122,10 @@ bar abgerechnet.
 Eine Option ist ein Recht, keine Pflicht: Du kaufst oder verkaufst nur, wenn es
 sich lohnt. Dieses Recht kostet eine Prämie.
 
+<PayoffLab lang="de" />
+
+<Details summary="Begriffe nachschlagen">
+
 <Terms>
 
 - **Call** Recht zu kaufen. Lohnt sich, wenn der Kurs über dem Strike liegt.
@@ -132,7 +135,7 @@ sich lohnt. Dieses Recht kostet eine Prämie.
 
 </Terms>
 
-<PayoffLab lang="de" />
+</Details>
 
 <Takeaways title="Kurz gesagt">
 
@@ -219,9 +222,16 @@ würfeln, Auszahlungen mitteln, abzinsen.
 
 ## Perpetuals
 
-Ein Perp ist ein Future ohne Ablaufdatum und heute das meistgehandelte Produkt
-in Krypto. Weil keine Fälligkeit ihn zum Spotpreis zwingt, übernimmt das ein
-anderer Mechanismus: das Funding.
+Ein Perpetual läuft nie aus. Damit sein Preis nahe am Kassakurs bleibt, zahlen Longs und Shorts einander regelmäßig Geld. Das nennt man Funding.
+
+<FundingLab lang="de" />
+
+Hohe Hebel sind bei Perps normal, 50× und mehr. Was das bedeutet, zeigt der
+Stresstest.
+
+<LiquidationLab lang="de" />
+
+<Details summary="Begriffe nachschlagen">
 
 <Terms>
 
@@ -232,12 +242,7 @@ anderer Mechanismus: das Funding.
 
 </Terms>
 
-<FundingLab lang="de" />
-
-Hohe Hebel sind bei Perps normal, 50× und mehr. Was das bedeutet, zeigt der
-Stresstest.
-
-<LiquidationLab lang="de" />
+</Details>
 
 <Takeaways title="Kurz gesagt">
 

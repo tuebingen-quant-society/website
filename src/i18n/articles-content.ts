@@ -15,7 +15,6 @@ type ArticlesCopy = {
     /** alt text of an article's generated share card (src/lib/og). */
     cardAlt: string;
   };
-  eyebrow: string;
   headline: string;
   lead: string;
   /** Shown while nothing is published yet. */
@@ -96,7 +95,6 @@ export const articlesContent: Record<Locale, ArticlesCopy> = {
         "Research-Notes, Workshop-Unterlagen und Artikel der Tübingen Quant Society. Frei zugänglich, ohne Login.",
       cardAlt: "Vorschaubild einer Veröffentlichung der Tübingen Quant Society",
     },
-    eyebrow: "Öffentliche Materialien",
     headline: "Veröffentlichungen",
     lead: "Research-Notes, Workshop-Unterlagen und Artikel. Alles frei zugänglich, ohne Login.",
     empty: {
@@ -137,7 +135,6 @@ export const articlesContent: Record<Locale, ArticlesCopy> = {
         "Research notes, workshop handouts and articles from the Tübingen Quant Society. Freely available, no login required.",
       cardAlt: "Preview card of a Tübingen Quant Society publication",
     },
-    eyebrow: "Public materials",
     headline: "Publications",
     lead: "Research notes, workshop handouts and articles. All of it freely available, no login required.",
     empty: {

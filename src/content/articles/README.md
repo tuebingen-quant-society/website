@@ -31,7 +31,7 @@ landen automatisch auf `/articles/2`, `/articles/3` und so weiter.
 | `duration`    | nein    | Minuten zum Durcharbeiten (Workshops), Zahl oder `[15, 45]`; ersetzt die Lesezeit |
 | `translation` | nein    | Slug derselben Seite in der anderen Sprache; die fremde URL leitet dorthin um |
 | `updated`     | nein    | `YYYY-MM-DD`, wenn ein Beitrag überarbeitet wurde           |
-| `preview`     | nein    | `false` entfernt die generierte Grafik überall              |
+| `preview`     | nein    | JPEG-Pfad wie `"/articles/quant.jpg"` oder `false` für reinen Text              |
 | `draft`       | nein    | `true` versteckt den Beitrag (nicht in der Liste, 404)      |
 
 Falsche oder fehlende Pflichtfelder brechen den Build mit einer Meldung ab, in

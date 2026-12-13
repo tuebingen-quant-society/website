@@ -9,6 +9,7 @@
  * are fully static (`dynamicParams = false`), so nothing rasterises at request
  * time and no image function is deployed.
  */
+import { readFile } from "node:fs/promises";
 import { ImageResponse } from "next/og";
 import { site, wortmarke } from "@/config";
 import { content, type Locale } from "@/i18n";
@@ -61,6 +62,13 @@ export function articleOgImage(locale: Locale) {
     if (!found) return siteOgImage(locale)();
 
     const { article } = found;
+    if (typeof article.preview === "string") {
+      const file = await readFile(process.cwd() + "/public" + article.preview);
+      return new ImageResponse(
+        <img src={`data:image/jpeg;base64,${file.toString("base64")}`} alt="" {...OG_SIZE} style={{ objectFit: "cover" }} />,
+        OG_SIZE,
+      );
+    }
     const eyebrow = [
       copy.kinds[article.kind],
       formatArticleDate(article.date, locale),

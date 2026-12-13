@@ -1,13 +1,12 @@
-import { kontakt } from "@/config";
+import { kontakt, wortmarke } from "@/config";
 import { content, localePath, type Locale } from "@/i18n";
 import { articlesContent } from "@/i18n/articles-content";
 import { articlesForLocale, articlesPath, listArticles } from "@/lib/articles";
 import { AlumniSection } from "./alumni-section";
 import { ArticleCard } from "./article-card";
 import { SignInGlyph } from "./sign-in-glyph";
-import { MarketBackground } from "./market-background";
+import { CoreTeam } from "./core-team";
 import { SignaturePlot } from "./signature-plot";
-import { Ticker } from "./ticker";
 
 export async function HomePage({ locale }: { locale: Locale }) {
   const { hero, about, activities, open, partner, join } = content[locale];
@@ -22,14 +21,10 @@ export async function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
       <section className="hero" id="top" aria-labelledby="hero-headline">
-        <MarketBackground />
-        <div className="hero__glow hero__glow--a" aria-hidden="true" />
-        <div className="hero__glow hero__glow--b" aria-hidden="true" />
-        <div className="hero__scrim" aria-hidden="true" />
         <div className="hero__inner">
           <div className="hero__text">
             <h1 className="hero-headline" id="hero-headline">
-              {hero.headline} <span className="text-grad">{hero.headlineAccent}</span>
+              {wortmarke.lang}
             </h1>
             <p className="hero__subline lead">{hero.subline}</p>
             <div className="hero__ctas">
@@ -38,7 +33,6 @@ export async function HomePage({ locale }: { locale: Locale }) {
               </a>
               <a className="btn btn--secondary" href={hero.ctaSekundaer.href}>
                 {hero.ctaSekundaer.label}
-                <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
@@ -48,13 +42,9 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <Ticker locale={locale} />
-
-      {/* Headline and prose sit side by side from 900px — the section runs to
-          several paragraphs, and a single column makes them read as a wall. */}
       <section className="section" id="about" aria-labelledby="about-headline">
-        <div className="section__inner about reveal">
-          <h2 className="section-headline about__head" id="about-headline">
+        <div className="section__inner about">
+          <h2 className="section-headline" id="about-headline">
             {about.headline}
           </h2>
           <div className="about__body prose">
@@ -63,23 +53,19 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      <CoreTeam locale={locale} />
+
       <section className="section" id="activities" aria-labelledby="activities-headline">
         <div className="section__inner">
-          <h2 className="section-headline reveal" id="activities-headline">
+          <h2 className="section-headline" id="activities-headline">
             {activities.headline}
           </h2>
-          <ul className="cards reveal" role="list">
-            {activities.karten.map((card, index) => (
-              <li
-                className={`card cards__item${card.geplant ? " card--geplant" : ""}`}
-                key={card.titel}
-              >
-                <span className="card__num tnum" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+          <ul className="activities" role="list">
+            {activities.karten.map((card) => (
+              <li key={card.titel}>
                 <h3 className="card__titel">{card.titel}</h3>
                 <p className="card__text">{card.beschreibung}</p>
-                {card.geplant && <span className="badge">{activities.badge}</span>}
+                {card.geplant && <span className="activities__status">{activities.badge}</span>}
               </li>
             ))}
           </ul>
@@ -88,7 +74,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
 
       <section className="section section--surface" id="open" aria-labelledby="open-headline">
         <div className="section__inner">
-          <div className="open__body reveal">
+          <div className="open__body">
             <h2 className="section-headline" id="open-headline">{open.headline}</h2>
             <p className="open__absatz lead">{open.absatz}</p>
           </div>
@@ -99,7 +85,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
 
       <section className="section" id="partner" aria-labelledby="partner-headline">
         <div className="section__inner">
-          <div className="partner__body reveal">
+          <div className="partner__body">
             <h2 className="section-headline" id="partner-headline">{partner.headline}</h2>
             <p className="partner__absatz lead">{partner.absatz}</p>
             <p className="partner__cta">
@@ -113,7 +99,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
 
       {newest.length > 0 && (
         <section className="section teaser" aria-labelledby="teaser-headline">
-          <div className="section__inner reveal">
+          <div className="section__inner">
             <div className="teaser__head">
               <h2 className="section-headline" id="teaser-headline">
                 {teaserCopy.headline}
@@ -139,24 +125,22 @@ export async function HomePage({ locale }: { locale: Locale }) {
 
       <section className="section" id="join" aria-labelledby="join-headline">
         <div className="section__inner">
-          <div className="panel join-panel reveal">
-            <div className="join__body">
-              <h2 className="section-headline" id="join-headline">{join.headline}</h2>
-              <p className="join__absatz lead">{join.absatz}</p>
-              <p className="join__cta">
-                <a className="btn btn--primary" href={membersHref}>
-                  <SignInGlyph />
-                  {join.cta}
-                </a>
-              </p>
-              <p className="join__hinweis">{join.hinweis}</p>
-              <p className="join__social">
-                <a className="link link--arrow" href={kontakt.instagram} rel="me noopener">
-                  <span className="link__label">{join.instagramLink}</span>
-                  <span className="arrow" aria-hidden="true">→</span>
-                </a>
-              </p>
-            </div>
+          <div className="join__body">
+            <h2 className="section-headline" id="join-headline">{join.headline}</h2>
+            <p className="join__absatz lead">{join.absatz}</p>
+            <p className="join__cta">
+              <a className="btn btn--primary" href={membersHref}>
+                <SignInGlyph />
+                {join.cta}
+              </a>
+            </p>
+            <p className="join__hinweis">{join.hinweis}</p>
+            <p className="join__social">
+              <a className="link link--arrow" href={kontakt.instagram} rel="me noopener">
+                <span className="link__label">{join.instagramLink}</span>
+                <span className="arrow" aria-hidden="true">→</span>
+              </a>
+            </p>
           </div>
         </div>
       </section>

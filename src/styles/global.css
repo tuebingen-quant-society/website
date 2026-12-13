@@ -47,17 +47,6 @@
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-2: 0 10px 30px -12px rgba(0, 0, 0, 0.7);
   --shadow-3: 0 28px 70px -20px rgba(0, 0, 0, 0.85);
-  --header-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.9);
-
-  /* Atmospheric layers adapt independently from readable surfaces. */
-  --hero-glow-a: rgba(224, 46, 80, 0.26);
-  --hero-glow-b: rgba(64, 106, 255, 0.16);
-  --hero-halo: rgba(224, 46, 80, 0.16);
-  --hero-scrim-strong: rgba(5, 7, 12, 0.86);
-  --hero-scrim-soft: rgba(5, 7, 12, 0.28);
-  --hero-scrim-edge: rgba(5, 7, 12, 0.6);
-  --hero-scrim-vertical: rgba(5, 7, 12, 0.55);
-  --section-wash: rgba(224, 46, 80, 0.09);
 
   /* Typography */
   --font-display: "Newsreader Variable", Georgia, "Times New Roman", serif;
@@ -129,16 +118,6 @@
   --shadow-1: 0 1px 2px rgba(24, 33, 48, 0.12);
   --shadow-2: 0 10px 30px -12px rgba(24, 33, 48, 0.24);
   --shadow-3: 0 28px 70px -20px rgba(24, 33, 48, 0.3);
-  --header-shadow: 0 12px 32px -16px rgba(24, 33, 48, 0.28);
-
-  --hero-glow-a: rgba(185, 31, 66, 0.12);
-  --hero-glow-b: rgba(64, 106, 255, 0.08);
-  --hero-halo: rgba(185, 31, 66, 0.09);
-  --hero-scrim-strong: rgba(247, 248, 251, 0.9);
-  --hero-scrim-soft: rgba(247, 248, 251, 0.42);
-  --hero-scrim-edge: rgba(247, 248, 251, 0.72);
-  --hero-scrim-vertical: rgba(247, 248, 251, 0.62);
-  --section-wash: rgba(185, 31, 66, 0.05);
 }
 
 @media (min-width: 768px) {
@@ -277,21 +256,6 @@ input {
   color: var(--ink-muted);
 }
 
-/* Coral→amber gradient text — the brand signature. Use sparingly:
-   one phrase in the hero, nothing else competes with it. */
-.text-grad {
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  /* When the phrase wraps (e.g. the longer English accent), clip the gradient
-     per line fragment. Without this, WebKit/Blink clips to the single bounding
-     box and every line after the first renders transparent — the dark hero
-     shows through and the text looks unreadable. */
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
 /* ---------------------------------------------------------------- Buttons */
 
 .btn {
@@ -303,7 +267,7 @@ input {
   /* Touch targets ≥44×44px. */
   min-height: 46px;
   padding: 12px 24px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: var(--fs-small);
@@ -325,20 +289,13 @@ input {
 }
 
 .btn--primary {
-  background: linear-gradient(135deg, #ff6a7c, var(--carmine) 78%);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 8px 24px -12px var(--glow);
+  background: #b91f42;
+  color: white;
+  border: 1px solid transparent;
 }
 
 .btn--primary:hover {
-  filter: brightness(1.07) saturate(1.05);
-  transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    0 14px 32px -12px var(--glow);
+  filter: brightness(0.9);
 }
 
 .btn--primary[disabled] {
@@ -514,44 +471,6 @@ input {
   text-wrap: pretty;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: var(--accent-wash);
-  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
-  border-radius: var(--radius-pill);
-  padding: 4px 12px;
-  line-height: 1.5;
-  margin-top: var(--space-5);
-  align-self: flex-start;
-}
-
-.badge::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentcolor;
-}
-
-/* Planned cards: dashed outline instead of an opacity trick — keeps all
-   contrasts intact on the dark background and reads as "draft". */
-.card--geplant {
-  background: transparent;
-  border-style: dashed;
-}
-
-.card--geplant:hover {
-  background: color-mix(in srgb, var(--surface) 60%, transparent);
-}
-
 /* ---------------------------------------------------------------- Sections */
 
 .section {
@@ -566,58 +485,9 @@ input {
   padding-inline: var(--gutter);
 }
 
-/* No `overflow: hidden` here: the wash below is inset-0 so nothing escapes,
-   and clipping would turn this into a scroll container — which makes
-   `animation-timeline: view()` resolve against *it* instead of the document,
-   killing the reveal for everything inside. */
 .section--surface {
-  position: relative;
   background: var(--surface);
   border-block: var(--border);
-}
-
-/* Quiet coral wash behind full-width surface bands. */
-.section--surface::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    60% 120% at 50% -20%,
-    var(--section-wash),
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
-.section--surface > * {
-  position: relative;
-}
-
-/* ---------------------------------------------------------------- Motion */
-
-/* Scroll reveal, CSS only. Browsers without scroll-driven animations simply
-   render the content in place — no JS, no flash of invisible content. */
-@keyframes reveal-in {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal-in linear both;
-      animation-timeline: view();
-      /* Ends within the entry range, so anything fully in view is fully
-         opaque — no element can get stranded mid-fade at the page bottom. */
-      animation-range: entry 5% entry 85%;
-    }
-  }
 }
 
 /* ---------------------------------------------------------------- Utilities */

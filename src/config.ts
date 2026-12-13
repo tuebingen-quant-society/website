@@ -5,7 +5,7 @@
  * brand wordmark, contact addresses, the form endpoint, the GBM parameters of
  * the signature chart, and the legal-entity data behind Impressum/Datenschutz.
  *
- * All translatable copy (hero, sections, nav, form labels, ticker, meta text)
+ * All translatable copy (hero, sections, nav, form labels, meta text)
  * lives in src/i18n/content.ts, keyed by locale. See src/i18n/README notes.
  *
  * Anything marked with TODO is an open item from Spec §16 and must be set
@@ -67,17 +67,6 @@ export function getWhatsappGruppe(): string | null {
 
   return value;
 }
-
-/**
- * GBM parameters of the signature chart (SignaturePlot.astro). Language-neutral
- * — the params string is the same everywhere; only ariaLabel/hinweis are
- * translated (see content.plot).
- */
-export const plotParams = {
-  titel: "TQS·SIM — GBM MONTE CARLO",
-  live: "LIVE",
-  params: "μ 0.08 · σ 0.20 · Δt 1/252",
-};
 
 /**
  * TODO §16.3 — legal notice per §5 DDG. As long as no registered association

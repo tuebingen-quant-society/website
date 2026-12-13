@@ -7,7 +7,7 @@ export function AlumniSection({ locale }: { locale: Locale }) {
 
   return (
     <section className="section" id="alumni" aria-labelledby="alumni-headline">
-      <div className="section__inner reveal">
+      <div className="section__inner">
         <h2 className="section-headline" id="alumni-headline">{copy.title}</h2>
         <div className="directory-group">
           <h3 className="directory-group__title">{copy.quantTitle}</h3>

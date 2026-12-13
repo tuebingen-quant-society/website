@@ -17,12 +17,6 @@ export type Aktivitaet = {
   geplant: boolean;
 };
 
-export type TickerItem = {
-  sym: string;
-  val: string;
-  dir: "up" | "down" | "flat";
-};
-
 export type SiteContent = {
   meta: {
     titel: string;
@@ -66,9 +60,6 @@ export type SiteContent = {
     to: Record<Locale, string>;
   };
   hero: {
-    headline: string;
-    /** Rendered as the gradient phrase after `headline`. */
-    headlineAccent: string;
     subline: string;
     /**
      * Points at the closing section, not at the login: the invitation explains
@@ -121,12 +112,6 @@ export type SiteContent = {
     ariaLabel: string;
     hinweis: string;
   };
-  /**
-   * Ticker tape below the hero — purely decorative (aria-hidden) and
-   * intentionally tongue-in-cheek: no real prices, no financial claims.
-   * dir: "up" | "down" | "flat" controls color and arrow.
-   */
-  ticker: readonly TickerItem[];
 };
 
 export const content: Record<Locale, SiteContent> = {
@@ -149,6 +134,7 @@ export const content: Record<Locale, SiteContent> = {
     loginCta: { label: "Uni-Login" },
     nav: [
       { label: "Über uns", href: "#about" },
+      { label: "Team", href: "#team" },
       { label: "Aktivitäten", href: "#activities" },
       { label: "Artikel", href: "articles", activeFor: "article" },
       { label: "Chancen", href: "opportunities" },
@@ -158,23 +144,20 @@ export const content: Record<Locale, SiteContent> = {
       to: { de: "Auf Deutsch anzeigen", en: "In English anzeigen" },
     },
     hero: {
-      headline: "Quantitative Finance,",
-      headlineAccent: "von Studis für Studis",
       subline:
-        "Wir bauen zurzeit die Tübingen Quant Society auf: eine studentische Gruppe für alle, die wissen wollen, wie an Finanzmärkten mit Daten, Modellen und Code gearbeitet wird. Wer jetzt dazukommt, prägt mit, wohin das Ganze geht.",
+        "Wir sind eine studentische Initiative für Quantitative Finance an der Universität Tübingen. Gemeinsam lesen wir Papers, testen Handelsstrategien und lernen, wie Finanzmärkte funktionieren.",
       ctaPrimaer: { label: "Mitmachen", href: "#join" },
-      ctaSekundaer: { label: "Was wir vorhaben", href: "#activities" },
+      ctaSekundaer: { label: "Aktivitäten", href: "#activities" },
     },
     about: {
-      headline: "Zwischen Vorlesung und Praxis liegen viele Schritte.",
+      headline: "Über uns",
       absaetze: [
-        "Inhaltlich dreht sich alles um Quantitative Finance und das, was drumherum passiert: algorithmisches Trading, Machine Learning, Märkte, Market Making, Derivate, Crypto und die Frage, wie man im Quant-Bereich eigentlich landet.",
-        "Tübingen hat starke Leute in Machine Learning, Mathematik und Data Science. Was bisher fehlt, ist eine Gruppe, die dieses Wissen mal auf Märkte loslässt und offen darüber redet, was daran trägt und was nicht. Genau dafür sind wir da. Wir wollen die Sachen verstehen, Anlageberatung machen wir keine.",
-        "Wie technisch das Ganze wird, hängt davon ab, wer sich zusammenfindet. Wenn viele Lust auf Code haben, schreiben wir Code. Wenn lieber über Märkte, Research und Unternehmen geredet werden soll, machen wir das. Beides passt.",
+        "Wie viel bleibt von einer Handelsstrategie übrig, wenn man Gebühren einrechnet? Solchen Fragen gehen wir mit Daten, mathematischen Modellen und Code nach.",
+        "Bei unseren Treffen kannst du eine Idee mitbringen, einen Backtest zeigen oder einfach zuhören. Wir lernen voneinander und geben keine Anlageberatung.",
       ],
     },
     activities: {
-      headline: "Was wir vorhaben.",
+      headline: "Aktivitäten",
       karten: [
         {
           titel: "Paper- & Market-Sessions",
@@ -246,21 +229,9 @@ export const content: Record<Locale, SiteContent> = {
     },
     plot: {
       ariaLabel:
-        "Animierter, simulierter Kurs-Chart — zufällig erzeugter Pfad ohne echte Marktdaten",
-      hinweis: "Simulation",
+        "Simulierte Kursverläufe mit Startwert 100 über 126 Handelstage.",
+      hinweis: "Simulierte Kursverläufe über 126 Handelstage",
     },
-    ticker: [
-      { sym: "PAPER-SESSION", val: "+1.00", dir: "up" },
-      { sym: "VORKENNTNISSE", val: "0.00 NÖTIG", dir: "flat" },
-      { sym: "NEUGIER", val: "+2.41", dir: "up" },
-      { sym: "KAFFEE", val: "−0.87", dir: "down" },
-      { sym: "P(MITMACHEN)", val: "→ 1", dir: "up" },
-      { sym: "σ(IDEEN)", val: "+3.14", dir: "up" },
-      { sym: "BACKTEST", val: "RUNNING", dir: "flat" },
-      { sym: "OVERFITTING", val: "−1.29", dir: "down" },
-      { sym: "SHARPE(TQS)", val: "+2.20", dir: "up" },
-      { sym: "TÜBINGEN·QUANT", val: "OPEN", dir: "up" },
-    ],
   },
 
   en: {
@@ -282,6 +253,7 @@ export const content: Record<Locale, SiteContent> = {
     loginCta: { label: "Uni login" },
     nav: [
       { label: "About", href: "#about" },
+      { label: "Team", href: "#team" },
       { label: "Activities", href: "#activities" },
       { label: "Articles", href: "articles", activeFor: "article" },
       { label: "Explore", href: "opportunities" },
@@ -291,23 +263,20 @@ export const content: Record<Locale, SiteContent> = {
       to: { de: "Show in German", en: "Show in English" },
     },
     hero: {
-      headline: "Quantitative finance,",
-      headlineAccent: "by students, for students",
       subline:
-        "We're building the Tübingen Quant Society right now: a student group for anyone who wants to know how data, models and code actually get used in financial markets. Join early and you get a real say in where this goes.",
+        "We’re a quantitative finance society at the University of Tübingen. We read papers, test trading strategies and study how financial markets work.",
       ctaPrimaer: { label: "Get involved", href: "#join" },
-      ctaSekundaer: { label: "What we've got planned", href: "#activities" },
+      ctaSekundaer: { label: "Activities", href: "#activities" },
     },
     about: {
-      headline: "There are a lot of steps between lectures and practice.",
+      headline: "About us",
       absaetze: [
-        "It's quantitative finance and everything around it: algorithmic trading, machine learning, markets, market making, derivatives, crypto, and how people actually end up working in the field.",
-        "Tübingen has brilliant people in machine learning, maths and data science. What's been missing is a group that points all of that at markets and talks openly about what holds up and what doesn't. That's us. We're here to understand how it works, and we don't give investment advice.",
-        "How technical things get depends on who shows up. If people want to write code, we'll write code. If the group would rather dig into markets, research and companies, we'll do that. Both work.",
+        "How much of a trading strategy’s return survives transaction costs? We use data, mathematical models and code to answer questions like this.",
+        "At our meetings you can bring an idea, walk us through a backtest or just listen. We learn from each other and don’t give investment advice.",
       ],
     },
     activities: {
-      headline: "What we've got planned.",
+      headline: "Activities",
       karten: [
         {
           titel: "Paper & market sessions",
@@ -379,20 +348,8 @@ export const content: Record<Locale, SiteContent> = {
     },
     plot: {
       ariaLabel:
-        "Animated, simulated price chart — a randomly generated path with no real market data",
-      hinweis: "Simulation",
+        "Simulated price paths starting at 100 over 126 trading days.",
+      hinweis: "Simulated prices over 126 trading days",
     },
-    ticker: [
-      { sym: "PAPER-SESSION", val: "+1.00", dir: "up" },
-      { sym: "PRIOR-KNOWLEDGE", val: "0.00 REQ.", dir: "flat" },
-      { sym: "CURIOSITY", val: "+2.41", dir: "up" },
-      { sym: "COFFEE", val: "−0.87", dir: "down" },
-      { sym: "P(JOINING)", val: "→ 1", dir: "up" },
-      { sym: "σ(IDEAS)", val: "+3.14", dir: "up" },
-      { sym: "BACKTEST", val: "RUNNING", dir: "flat" },
-      { sym: "OVERFITTING", val: "−1.29", dir: "down" },
-      { sym: "SHARPE(TQS)", val: "+2.20", dir: "up" },
-      { sym: "TÜBINGEN·QUANT", val: "OPEN", dir: "up" },
-    ],
   },
 };

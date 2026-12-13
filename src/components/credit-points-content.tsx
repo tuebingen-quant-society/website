@@ -28,7 +28,6 @@ export function CreditPointsContent({ locale, session }: CreditPointsContentProp
       </p>
 
       <header className="cp__head">
-        <p className="cp__eyebrow">{copy.eyebrow}</p>
         <h1 className="cp__title">{copy.title}</h1>
         <p className="cp__lead">{copy.lead}</p>
         <p className="cp__meta">

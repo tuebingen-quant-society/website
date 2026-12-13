@@ -16,7 +16,6 @@
   animation: members-enter 700ms var(--ease) both;
 }
 
-.members__eyebrow,
 .members__label,
 .members__event-index,
 .members__event-status {
@@ -24,11 +23,6 @@
   font-size: var(--fs-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.members__eyebrow {
-  margin-bottom: var(--space-4);
-  color: var(--accent);
 }
 
 .members__title {

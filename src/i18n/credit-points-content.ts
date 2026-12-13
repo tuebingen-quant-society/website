@@ -10,7 +10,6 @@
 import type { Locale } from ".";
 
 type CreditPointsCopy = {
-  eyebrow: string;
   back: string;
   title: string;
   lead: string;
@@ -52,7 +51,6 @@ type CreditPointsCopy = {
 
 export const creditPointsContent: Record<Locale, CreditPointsCopy> = {
   de: {
-    eyebrow: "Mitgliederbereich",
     back: "Zurück zum Mitgliederbereich",
     title: "Credit Points für dein Engagement",
     lead: "Die TQS ist als offizielle studentische Initiative bei der Abteilung Überfachliche Bildung und berufliche Orientierung aufgenommen. Heißt: Deine Arbeit hier kannst du dir im Bereich \"Überfachliche Kompetenzen\" bzw. \"Schlüsselqualifikationen\" anrechnen lassen - insgesamt bis zu 10 CP im Laufe des Bachelors.",
@@ -218,7 +216,6 @@ export const creditPointsContent: Record<Locale, CreditPointsCopy> = {
   },
 
   en: {
-    eyebrow: "Members area",
     back: "Back to the members area",
     title: "Credit points for your work here",
     lead: "The TQS is a registered student initiative with the Abteilung Überfachliche Bildung und berufliche Orientierung. Which means the work you do here counts towards \"interdisciplinary skills\" (Überfachliche Kompetenzen) or \"key qualifications\" (Schlüsselqualifikationen) — up to 10 CP over the course of a bachelor's.",

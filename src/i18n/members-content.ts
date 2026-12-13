@@ -2,14 +2,12 @@ import type { Locale } from ".";
 
 type MembersCopy = {
   gate: {
-    eyebrow: string;
     title: string;
     body: string;
     login: string;
     note: string;
   };
   authenticated: {
-    eyebrow: string;
     title: string;
     body: string;
     verified: string;
@@ -17,7 +15,6 @@ type MembersCopy = {
     logout: string;
   };
   whatsapp: {
-    eyebrow: string;
     title: string;
     body: string;
     cta: string;
@@ -40,14 +37,12 @@ type MembersCopy = {
 export const membersContent: Record<Locale, MembersCopy> = {
   de: {
     gate: {
-      eyebrow: "Mitgliederbereich",
       title: "Für Studierende der Universität Tübingen.",
       body: "Melde dich mit deinem persönlichen Uni-Account an. Wir erhalten nur eine pseudonyme Kennung, deine verifizierte Uni-Mail und deinen Studierendenstatus.",
       login: "Mit Uni-Account anmelden",
       note: "Dein zentrales Passwort bleibt bei der Universität und wird nie an uns übertragen.",
     },
     authenticated: {
-      eyebrow: "Zugang bestätigt",
       title: "Willkommen im Mitgliederbereich.",
       body: "Dein Login@Uni-Tübingen wurde erfolgreich geprüft.",
       verified: "Studierendenstatus bestätigt",
@@ -55,7 +50,6 @@ export const membersContent: Record<Locale, MembersCopy> = {
       logout: "Abmelden",
     },
     whatsapp: {
-      eyebrow: "Kurzer Draht",
       title: "WhatsApp-Gruppe",
       body: "Termine und der Aufbau laufen erstmal über unsere WhatsApp-Gruppe.",
       cta: "Gruppe beitreten",
@@ -96,14 +90,12 @@ export const membersContent: Record<Locale, MembersCopy> = {
   },
   en: {
     gate: {
-      eyebrow: "Members area",
       title: "For students at the University of Tübingen.",
       body: "Sign in with your personal university account. We only receive a pseudonymous identifier, your verified university email, and your student status.",
       login: "Sign in with your university account",
       note: "Your central password stays with the university and is never shared with us.",
     },
     authenticated: {
-      eyebrow: "Access confirmed",
       title: "Welcome to the members area.",
       body: "Your Login@Uni-Tübingen session was verified successfully.",
       verified: "Student status confirmed",
@@ -111,7 +103,6 @@ export const membersContent: Record<Locale, MembersCopy> = {
       logout: "Sign out",
     },
     whatsapp: {
-      eyebrow: "Direct line",
       title: "WhatsApp group",
       body: "Dates and everything around getting started run through our WhatsApp group for now.",
       cta: "Join the group",

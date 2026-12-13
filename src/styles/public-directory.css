@@ -1,9 +1,6 @@
 .directory-hero {
   position: relative;
   padding-block: clamp(72px, 10vw, 136px) var(--space-8);
-  background:
-    radial-gradient(55% 90% at 82% 10%, var(--hero-glow-a), transparent 70%),
-    linear-gradient(180deg, var(--paper), var(--surface));
   border-bottom: var(--border);
 }
 
@@ -12,16 +9,6 @@
   max-width: 900px;
   margin-inline: auto;
   padding-inline: var(--gutter);
-}
-
-.directory-eyebrow,
-.directory-card__meta {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: var(--tracking-label);
-  line-height: 1.5;
-  text-transform: uppercase;
-  color: var(--accent);
 }
 
 .directory-hero .hero-headline {
@@ -139,14 +126,11 @@
   font-weight: 600;
 }
 
+.directory-card__meta,
 .directory-card__text {
   color: var(--ink-muted);
   font-size: var(--fs-small);
   text-wrap: pretty;
-}
-
-.directory-card__meta {
-  letter-spacing: 0.08em;
 }
 
 .directory-facts {

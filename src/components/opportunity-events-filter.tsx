@@ -45,10 +45,10 @@ export function OpportunityEventsFilter({ events, womenProgramsToWatch, locale }
         <ul className="directory-grid">
           {visibleEvents.map((event) => (
             <li className="directory-card card" key={event.name}>
+              <a href={event.href} target="_blank" rel="noopener noreferrer" className="directory-card__title">{event.name}<span aria-hidden="true"> ↗</span></a>
               <p className="directory-card__meta">{event.kind[locale]} · {event.status === "open"
                 ? (locale === "de" ? "Anmeldung offen" : "Registration open")
                 : (locale === "de" ? "Demnächst" : "Upcoming")}</p>
-              <a href={event.href} target="_blank" rel="noopener noreferrer" className="directory-card__title">{event.name}<span aria-hidden="true"> ↗</span></a>
               <p className="directory-card__date">{event.dateLabel[locale]}</p>
               <p className="directory-card__text">{event.audience[locale]}</p>
               <p className="directory-card__text">{event.details[locale]}</p>

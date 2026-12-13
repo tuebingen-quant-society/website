@@ -22,7 +22,6 @@ export function MembersContent({ locale, session }: MembersContentProps) {
     <div className="members">
       <section className="members__intro" aria-labelledby="members-title">
         <div>
-          <p className="members__eyebrow">{copy.authenticated.eyebrow}</p>
           <h1 className="members__title" id="members-title">
             {copy.authenticated.title}
           </h1>
@@ -50,7 +49,6 @@ export function MembersContent({ locale, session }: MembersContentProps) {
       {whatsappLink ? (
         <section className="members__whatsapp" aria-labelledby="members-whatsapp-title">
           <div className="members__whatsapp-copy">
-            <p className="members__eyebrow">{copy.whatsapp.eyebrow}</p>
             <h2 id="members-whatsapp-title">{copy.whatsapp.title}</h2>
             <p>{copy.whatsapp.body}</p>
             <a

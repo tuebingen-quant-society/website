@@ -24,14 +24,6 @@
   animation: cp-enter 650ms var(--ease) both;
 }
 
-.cp__eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
 .cp__title {
   margin-top: var(--space-4);
   font-family: var(--font-display);

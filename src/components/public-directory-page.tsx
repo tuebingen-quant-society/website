@@ -29,7 +29,6 @@ export function PublicDirectoryPage({ locale, kind }: PublicDirectoryPageProps) 
       <DirectoryStructuredData locale={locale} kind={kind} />
       <header className="directory-hero">
         <div className="directory-hero__inner">
-          <p className="directory-eyebrow">TQS / {copy.eyebrow}</p>
           <h1 className="hero-headline">{copy.title}</h1>
           <p className="directory-intro lead">{copy.intro}</p>
           {kind !== "opportunities" && (

@@ -19,7 +19,6 @@ export function MembersGate({
   return (
     <section className="members members--gate" aria-labelledby="members-title">
       <div className="members__gate-inner">
-        <p className="members__eyebrow">{copy.eyebrow}</p>
         <h1 className="members__title" id="members-title">
           {copy.title}
         </h1>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useState } from "react";
 import type { Locale } from "@/i18n";
 import {
   DAYS_PER_YEAR,
@@ -37,58 +37,50 @@ const POSITION = 10_000;
 
 const fundingCopy = {
   de: {
-    title: "FUNDING · WER ZAHLT AN WEN",
+    title: "Wer zahlt wem Funding?",
     missions: "Aufgaben",
-    mFlat: "Finde die Zone, in der das Funding genau 0,01 % beträgt.",
+    mFlat: "Verschiebe das Premium, bis das Funding bei 0,01 % liegt.",
     mNegative: "Lass die Shorts an die Longs zahlen.",
     mHot: "Treib das Funding über 100 % p. a.",
     premium: "Perp gegenüber Spot (Premium)",
     interval: "Zahlungstakt",
     every8: "Alle 8 h",
     hourly: "Stündlich",
-    longs: "Longs",
-    shorts: "Shorts",
-    perPayment: (amount: string, every: string) => `${amount} ${every}`,
-    every8Short: "pro 8 h",
-    hourlyShort: "pro Stunde",
     rate: "Funding pro 8 h",
-    payment: "Zahlung auf 10.000 $",
+    transfer: (amount: string, period: string) => `Bei 10.000 $ Positionswert zahlen Longs den Shorts ${amount} ${period}.`,
+    reverse: (amount: string, period: string) => `Bei 10.000 $ Positionswert zahlen Shorts den Longs ${amount} ${period}.`,
+    neutral: "Es fließt keine Zahlung.",
+    period: ["alle 8 Stunden", "pro Stunde"],
+    more: "Funding-Kurve und Zahlungstakt",
     annual: "Annualisiert",
     curve: "Funding nach Premium",
     flat: "fest",
     premiumAxis: "Premium",
     hint: "Zieh den Regler P im Diagramm",
-    positive: "Der Perp notiert über Spot. Longs zahlen an Shorts; Long-Sein wird teurer, der Preis wird zurückgedrückt.",
-    negative: "Der Perp notiert unter Spot. Shorts zahlen an Longs; Short-Sein wird teurer.",
-    neutral: "Kein Funding: Perp und Spot liegen gleichauf.",
     caption:
       "Regel wie bei Binance und BitMEX: Funding = P + clamp(0,01 % − P, ±0,05 %). Bei stündlicher Zahlung gibt es pro Stunde ein Achtel des 8-Stunden-Satzes.",
   },
   en: {
-    title: "FUNDING · WHO PAYS WHOM",
+    title: "Who pays funding to whom?",
     missions: "Try this",
-    mFlat: "Find the zone where funding is exactly 0.01%.",
+    mFlat: "Move the premium slider until funding reaches 0.01%.",
     mNegative: "Make the shorts pay the longs.",
     mHot: "Push funding above 100% p.a.",
     premium: "Perp versus spot (premium)",
     interval: "Payment interval",
     every8: "Every 8 h",
     hourly: "Hourly",
-    longs: "Longs",
-    shorts: "Shorts",
-    perPayment: (amount: string, every: string) => `${amount} ${every}`,
-    every8Short: "per 8 h",
-    hourlyShort: "per hour",
     rate: "Funding per 8 h",
-    payment: "Payment on $10,000",
+    transfer: (amount: string, period: string) => `On a $10,000 position, longs pay shorts ${amount} ${period}.`,
+    reverse: (amount: string, period: string) => `On a $10,000 position, shorts pay longs ${amount} ${period}.`,
+    neutral: "No payment is due.",
+    period: ["every 8 hours", "each hour"],
+    more: "Funding curve and payment interval",
     annual: "Annualised",
     curve: "Funding by premium",
     flat: "flat",
     premiumAxis: "Premium",
     hint: "Drag the P handle on the chart",
-    positive: "The perp trades above spot. Longs pay shorts; being long gets more expensive and the price is pushed back.",
-    negative: "The perp trades below spot. Shorts pay longs; being short gets more expensive.",
-    neutral: "No funding: perp and spot are level.",
     caption:
       "Rule as on Binance and BitMEX: funding = P + clamp(0.01% − P, ±0.05%). With hourly payments each hour pays one eighth of the 8-hour rate.",
   },
@@ -111,7 +103,8 @@ export function FundingLab({ lang = "de" }: { lang?: Locale }) {
   );
 
   const direction = rate > 1e-9 ? "right" : rate < -1e-9 ? "left" : "none";
-  const drops = Math.min(10, Math.max(1, Math.round(Math.abs(rate) / 0.0003 + 1)));
+  const amount = money(lang, Math.abs(payment), 2);
+  const period = t.period[interval === "8h" ? 0 : 1];
   const fmtP = (v: number) => (lang === "de" ? `${num(lang, v, 2)} %` : `${num(lang, v, 2)}%`);
 
   const missions = useMissions("funding", [
@@ -122,51 +115,16 @@ export function FundingLab({ lang = "de" }: { lang?: Locale }) {
 
   return (
     <Lab title={t.title} caption={t.caption} missions={{ title: t.missions, items: missions }}>
-      <div
-        className="lab__flow"
-        data-direction={direction}
-        style={{ "--drops": drops } as CSSProperties}
-      >
-        <span className={`lab__flow-side${direction === "right" ? " is-paying" : ""}`}>{t.longs}</span>
-        <span className="lab__flow-track" aria-hidden="true">
-          {direction === "none"
-            ? null
-            : Array.from({ length: drops }, (_, i) => (
-                <i key={`${direction}${drops}${i}`} style={{ animationDelay: `${(-i * 1.6) / drops}s` }} />
-              ))}
-        </span>
-        <span className={`lab__flow-side${direction === "left" ? " is-paying" : ""}`}>{t.shorts}</span>
-        <span className="lab__flow-amount tnum" aria-live="polite">
-          {direction === "none"
-            ? "0"
-            : t.perPayment(
-                money(lang, Math.abs(payment), 2),
-                interval === "8h" ? t.every8Short : t.hourlyShort,
-              )}
-        </span>
+      <Slider label={t.premium} value={premium} min={-0.3} max={0.3} step={0.005} onChange={setPremium} format={(v) => (lang === "de" ? `${signed(lang, v, 3)} %` : `${signed(lang, v, 3)}%`)} />
+      <div className="funding-result" aria-live="polite">
+        <p>{t.rate} <strong className="tnum">{pct(lang, rate, 3, true)}</strong></p>
+        <p>{direction === "none" ? t.neutral : direction === "right"
+          ? t.transfer(amount, period)
+          : t.reverse(amount, period)}</p>
+        <p>{t.annual} {pct(lang, annual, 1, true)}</p>
       </div>
-      <Verdict tone={direction === "none" ? undefined : direction === "right" ? "up" : "down"}>
-        {direction === "right" ? t.positive : direction === "left" ? t.negative : t.neutral}
-      </Verdict>
-      <Plot
-        title={t.curve}
-        series={[{ label: t.curve, points: curve }]}
-        xLabel={t.premiumAxis}
-        formatX={fmtP}
-        formatY={fmtP}
-        hint={t.hint}
-        bands={[{ from: -0.04, to: 0.06, label: t.flat }]}
-        markers={[{ x: premium, label: "P", onDrag: setPremium, step: 0.005, min: -0.3, max: 0.3 }]}
-        dots={[{ x: premium, y: rate * 100 }]}
-        height={220}
-      />
-      <Stats>
-        <Stat label={t.rate} value={pct(lang, rate, 3, true)} tone={toneOf(rate)} />
-        <Stat label={t.payment} value={money(lang, payment, 2, true)} />
-        <Stat label={t.annual} value={pct(lang, annual, 1, true)} tone={toneOf(annual)} emphasis />
-      </Stats>
-      <Controls>
-        <Slider label={t.premium} value={premium} min={-0.3} max={0.3} step={0.005} onChange={setPremium} format={(v) => (lang === "de" ? `${signed(lang, v, 3)} %` : `${signed(lang, v, 3)}%`)} />
+      <details className="lab__extra">
+        <summary>{t.more}</summary>
         <div className="lab__control">
           <span className="lab__control-head">{t.interval}</span>
           <Segmented
@@ -180,7 +138,19 @@ export function FundingLab({ lang = "de" }: { lang?: Locale }) {
             ]}
           />
         </div>
-      </Controls>
+        <Plot
+          title={t.curve}
+          series={[{ label: t.curve, points: curve }]}
+          xLabel={t.premiumAxis}
+          formatX={fmtP}
+          formatY={fmtP}
+          hint={t.hint}
+          bands={[{ from: -0.04, to: 0.06, label: t.flat }]}
+          markers={[{ x: premium, label: "P", onDrag: setPremium, step: 0.005, min: -0.3, max: 0.3 }]}
+          dots={[{ x: premium, y: rate * 100 }]}
+          height={220}
+        />
+      </details>
     </Lab>
   );
 }
@@ -189,9 +159,9 @@ export function FundingLab({ lang = "de" }: { lang?: Locale }) {
 
 const liqCopy = {
   de: {
-    title: "HEBEL · LIQUIDATION",
+    title: "Hebel und Liquidation",
     missions: "Aufgaben",
-    mLiq: "Lass dich einmal liquidieren.",
+    mLiq: "Simuliere 30 Tage mit hohem Hebel, bis eine Liquidation eintritt.",
     mSafe: "Finde einen Hebel mit unter 10 % Risiko in 30 Tagen.",
     mRuns: "Starte fünf Stresstests und vergleich mit dem Modell.",
     side: "Richtung",
@@ -215,7 +185,7 @@ const liqCopy = {
     hint: "Fahr über das Diagramm",
     survived: "Überlebt: 30 Tage ohne Liquidation.",
     liquidated: (day: string) => `Liquidiert an Tag ${day}. Deine Margin ist weg.`,
-    waiting: "Starte einen Lauf: ein zufälliger Kursverlauf über 30 Tage.",
+    waiting: "Der Kurs startet bei 100.",
     tally: (hits: number, runs: number, model: string) =>
       `Bisher ${hits} von ${runs} ${runs === 1 ? "Lauf" : "Läufen"} liquidiert. Das Modell sagt ${model}.`,
     curve: "Risiko in 30 Tagen nach Hebel",
@@ -224,9 +194,9 @@ const liqCopy = {
       "Faustregel für eine isolierte Position ohne Gebühren. Die Wahrscheinlichkeit nimmt normalverteilte Renditen an; echte Krypto-Renditen haben dickere Ränder, die Zahl ist also eher zu niedrig.",
   },
   en: {
-    title: "LEVERAGE · LIQUIDATION",
+    title: "Leverage and liquidation",
     missions: "Try this",
-    mLiq: "Get liquidated once.",
+    mLiq: "Simulate 30 days at high leverage until the position is liquidated.",
     mSafe: "Find a leverage with under 10% risk over 30 days.",
     mRuns: "Run five stress tests and compare with the model.",
     side: "Side",
@@ -250,7 +220,7 @@ const liqCopy = {
     hint: "Hover over the chart",
     survived: "Survived: 30 days without liquidation.",
     liquidated: (day: string) => `Liquidated on day ${day}. Your margin is gone.`,
-    waiting: "Start a run: one random price path over 30 days.",
+    waiting: "The price starts at 100.",
     tally: (hits: number, runs: number, model: string) =>
       `So far ${hits} of ${runs} ${runs === 1 ? "run" : "runs"} liquidated. The model says ${model}.`,
     curve: "Risk over 30 days by leverage",
@@ -336,6 +306,7 @@ export function LiquidationLab({ lang = "de" }: { lang?: Locale }) {
 
   return (
     <Lab title={t.title} caption={t.caption} missions={{ title: t.missions, items: missions }}>
+      <Slider label={t.leverage} value={leverage} min={1} max={100} step={1} onChange={setLeverage} format={(v) => `${v}×`} />
       <div className="lab__toolbar">
         <Segmented
           label={t.side}
@@ -361,7 +332,6 @@ export function LiquidationLab({ lang = "de" }: { lang?: Locale }) {
       <Stats>
         <Stat label={t.liq} value={num(lang, Math.max(liq, 0), 2)} />
         <Stat label={t.distance} value={pct(lang, liq / SPOT - 1, 2, true)} tone={toneOf(side === "long" ? -1 : 1)} />
-        <Stat label={t.sigmas} value={`${num(lang, distance / dailySigma, 1)} σ`} />
         <Stat label={t.touch30} value={pct(lang, p30, 1)} tone={p30 > 0.1 ? "down" : undefined} emphasis />
       </Stats>
 
@@ -377,7 +347,7 @@ export function LiquidationLab({ lang = "de" }: { lang?: Locale }) {
             </Verdict>
             <PlayButton label={t.run} onClick={run} playing={clock.playing} />
           </div>
-          <div className={finished && hitDay !== null ? "lab__flash" : undefined}>
+          {path && <div className={finished && hitDay !== null ? "lab__flash" : undefined}>
             <Plot
               title={t.stress}
               series={[{ label: t.price, points: shown.length ? shown : [[0, SPOT]] }]}
@@ -400,7 +370,7 @@ export function LiquidationLab({ lang = "de" }: { lang?: Locale }) {
               endDot={!finished || hitDay === null}
               height={230}
             />
-          </div>
+          </div>}
           {runsHere.runs > 0 ? (
             <p className="lab__note tnum">{t.tally(runsHere.hits, runsHere.runs, pct(lang, p30, 0))}</p>
           ) : null}
@@ -419,11 +389,16 @@ export function LiquidationLab({ lang = "de" }: { lang?: Locale }) {
         />
       )}
 
-      <Controls>
-        <Slider label={t.leverage} value={leverage} min={1} max={100} step={1} onChange={setLeverage} format={(v) => `${v}×`} />
-        <Slider label={t.vol} value={vol} min={0.2} max={1.2} step={0.05} onChange={setVol} format={(v) => pct(lang, v, 0)} />
-        <Slider label={t.maintenance} value={maintenance} min={0.002} max={0.02} step={0.001} onChange={setMaintenance} format={(v) => pct(lang, v, 1)} />
-      </Controls>
+      <details className="lab__extra">
+        <summary>{lang === "de" ? "Volatilität und Margin" : "Volatility and margin"}</summary>
+        <Controls>
+          <Slider label={t.vol} value={vol} min={0.2} max={1.2} step={0.05} onChange={setVol} format={(v) => pct(lang, v, 0)} />
+          <Slider label={t.maintenance} value={maintenance} min={0.002} max={0.02} step={0.001} onChange={setMaintenance} format={(v) => pct(lang, v, 1)} />
+        </Controls>
+        <Stats>
+          <Stat label={t.sigmas} value={`${num(lang, distance / dailySigma, 1)} σ`} />
+        </Stats>
+      </details>
     </Lab>
   );
 }

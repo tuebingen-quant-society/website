@@ -19,7 +19,7 @@ import {
   type ReactNode,
 } from "react";
 import type { Locale } from "@/i18n";
-import type { MissionView } from "./workshop";
+import { useWorkshop, type MissionView } from "./workshop";
 
 /* ------------------------------------------------------------ Formatting */
 
@@ -177,41 +177,33 @@ type LabProps = {
   missions?: { title: string; items: MissionView[] };
 };
 
-/** The terminal-style panel every widget sits in. */
 export function Lab({ title, caption, children, missions }: LabProps) {
+  const workshop = useWorkshop();
   return (
-    <section className="lab panel" aria-label={title}>
-      <div className="lab__bar" aria-hidden="true">
-        <span className="plot__dots">
-          <i className="plot__dot plot__dot--r" />
-          <i className="plot__dot plot__dot--y" />
-          <i className="plot__dot plot__dot--g" />
-        </span>
-        <span className="plot__title">{title}</span>
-        {missions ? (
-          <span className="lab__score tnum">
-            {missions.items.filter((m) => m.done).length}/{missions.items.length}
-          </span>
-        ) : null}
-      </div>
+    <section className="lab" aria-label={title}>
+      <h3 className="lab__title">{title}</h3>
       {missions ? <Missions title={missions.title} items={missions.items} /> : null}
       <div className="lab__body">{children}</div>
-      {caption ? <p className="lab__caption">{caption}</p> : null}
+      {caption && (
+        <details className="lab__extra">
+          <summary>{workshop?.lang === "de" ? "Annahmen im Modell" : "Model assumptions"}</summary>
+          <p>{caption}</p>
+        </details>
+      )}
     </section>
   );
 }
 
 /** The "try this" list. Items tick themselves off as the reader gets there. */
 export function Missions({ title, items }: { title: string; items: MissionView[] }) {
+  const complete = useWorkshop()?.lang === "de" ? "Alle Aufgaben gelöst" : "All tasks complete";
   const done = items.filter((m) => m.done).length;
   return (
-    <div className="lab__missions">
-      <p className="lab__missions-head">
-        <span>{title}</span>
-        <span className="lab__missions-meter" aria-hidden="true">
-          <span style={{ width: `${(done / items.length) * 100}%` }} />
-        </span>
-      </p>
+    <details className="lab__missions" aria-label={title}>
+      <summary className="lab__missions-head">
+        <span role="status">{items.find((item) => !item.done)?.label ?? complete}</span>
+        <span className="tnum">{done}/{items.length}</span>
+      </summary>
       <ul className="lab__mission-list" role="list">
         {items.map((mission) => (
           <li
@@ -227,7 +219,7 @@ export function Missions({ title, items }: { title: string; items: MissionView[]
           </li>
         ))}
       </ul>
-    </div>
+    </details>
   );
 }
 
@@ -257,6 +249,7 @@ export function Slider({ label, value, min, max, step, format, onChange }: Slide
       <input
         id={id}
         type="range"
+        aria-valuetext={format(value)}
         min={min}
         max={max}
         step={step}
@@ -283,6 +276,18 @@ export function Segmented<T extends string>({
   onChange,
   size,
 }: SegmentedProps<T>) {
+  if (options.length > 4) {
+    return (
+      <label className="lab__pick">
+        {label}
+        <select value={value} onChange={(event) => onChange(event.target.value as T)}>
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>{option.label}</option>
+          ))}
+        </select>
+      </label>
+    );
+  }
   return (
     <div
       className={`lab__segmented${size ? ` lab__segmented--${size}` : ""}`}

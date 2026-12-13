@@ -37,7 +37,7 @@ const LOOP = 10_000;
 
 const arbCopy = {
   de: {
-    title: "ARBITRAGE-CHECK · NACH GEBÜHREN",
+    title: "Arbitrage nach Gebühren",
     missions: "Aufgaben",
     mCross: "Finde den Spread, ab dem sich der Trade zwischen zwei Börsen lohnt.",
     mForward: "Finde eine profitable Dreiecks-Route, die mit BTC beginnt.",
@@ -75,7 +75,7 @@ const arbCopy = {
       "Beispielwerte: BTC 100.000 $, ETH 3.500 $. In der Praxis verschwinden solche Lücken in Millisekunden, und Slippage frisst einen Teil davon.",
   },
   en: {
-    title: "ARBITRAGE CHECK · AFTER FEES",
+    title: "Arbitrage after fees",
     missions: "Try this",
     mCross: "Find the spread at which trading across two exchanges pays.",
     mForward: "Find a profitable triangle route that starts with BTC.",
@@ -330,7 +330,7 @@ const POOL_USD = POOL_ETH * ETH_USD;
 
 const ammCopy = {
   de: {
-    title: "AMM · x · y = k · POOL 1.000 ETH / 3,5 MIO. USDC",
+    title: "AMM-Pool mit 1.000 ETH und 3,5 Mio. USDC (x · y = k)",
     missions: "Aufgaben",
     mImpact: "Verkauf so viel, dass der Price Impact über 5 % liegt.",
     mArb: "Lass den Arbitrageur den Pool zurückschieben.",
@@ -362,7 +362,7 @@ const ammCopy = {
       "Constant-Product-Pool wie Uniswap v2. Der Arbitrage-Gewinn ignoriert Gas und die Gebühr auf dem Rückweg.",
   },
   en: {
-    title: "AMM · x · y = k · POOL 1,000 ETH / 3.5M USDC",
+    title: "AMM pool with 1,000 ETH and 3.5M USDC (x · y = k)",
     missions: "Try this",
     mImpact: "Sell enough that the price impact goes above 5%.",
     mArb: "Let the arbitrageur push the pool back.",

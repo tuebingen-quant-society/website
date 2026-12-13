@@ -51,7 +51,7 @@ export function pricePath(seed: number, days: number, vol: number, steps = days)
 
 const basisCopy = {
   de: {
-    title: "CASH AND CARRY · SPOT 100",
+    title: "Cash and Carry bei einem Kassakurs von 100",
     missions: "Aufgaben",
     mFair: "Schieb den Future auf seinen fairen Preis.",
     mReverse: "Mach den Future so billig, dass sich der umgekehrte Trade lohnt.",
@@ -83,7 +83,7 @@ const basisCopy = {
       "Beispielwerte, keine Marktdaten. Fairer Preis S · e^(rT); Basis einfach annualisiert. Der Probelauf nutzt 60 % Volatilität; der Future läuft bis zur Fälligkeit auf den Spotpreis zu.",
   },
   en: {
-    title: "CASH AND CARRY · SPOT 100",
+    title: "Cash and carry at a spot price of 100",
     missions: "Try this",
     mFair: "Slide the future to its fair value.",
     mReverse: "Make the future cheap enough that the reverse trade pays.",
@@ -164,12 +164,7 @@ export function BasisLab({ lang = "de" }: { lang?: Locale }) {
 
   return (
     <Lab title={t.title} caption={t.caption} missions={{ title: t.missions, items: missions }}>
-      <Controls>
-        <Slider label={t.future} value={future} min={98} max={106} step={0.05} onChange={setFuture} format={(v) => num(lang, v, 2)} />
-        <Slider label={t.days} value={days} min={7} max={365} step={1} onChange={setDays} format={(v) => `${v} ${t.daysUnit}`} />
-        <Slider label={t.rate} value={rate} min={0} max={0.12} step={0.0025} onChange={setRate} format={(v) => pct(lang, v, 2)} />
-        <Slider label={t.fees} value={feeBps} min={0} max={50} step={1} onChange={setFeeBps} format={(v) => `${v} bp`} />
-      </Controls>
+      <Slider label={t.future} value={future} min={98} max={106} step={0.05} onChange={setFuture} format={(v) => num(lang, v, 2)} />
       <Stats>
         <Stat label={t.fair} value={num(lang, fair, 2)} />
         <Stat label={t.basis} value={pct(lang, basis, 2, true)} tone={toneOf(basis)} />
@@ -187,6 +182,14 @@ export function BasisLab({ lang = "de" }: { lang?: Locale }) {
             ? t.reverse(num(lang, reverseEdge, 2))
             : t.flat}
       </Verdict>
+      <details className="lab__extra">
+        <summary>{lang === "de" ? "Laufzeit, Zins und Gebühren" : "Expiry, interest and fees"}</summary>
+        <Controls>
+          <Slider label={t.days} value={days} min={7} max={365} step={1} onChange={setDays} format={(v) => `${v} ${t.daysUnit}`} />
+          <Slider label={t.rate} value={rate} min={0} max={0.12} step={0.0025} onChange={setRate} format={(v) => pct(lang, v, 2)} />
+          <Slider label={t.fees} value={feeBps} min={0} max={50} step={1} onChange={setFeeBps} format={(v) => `${v} bp`} />
+        </Controls>
+      </details>
 
       <div className="lab__subsection">
         <div className="lab__subhead-row">
@@ -226,7 +229,7 @@ export function BasisLab({ lang = "de" }: { lang?: Locale }) {
 
 const carryCopy = {
   de: {
-    title: "FUNDING CARRY · SPOT LONG + PERP SHORT",
+    title: "Funding mit Long-Spot und Short-Perpetual",
     missions: "Aufgaben",
     mFees: "Finde eine Haltedauer, bei der die Gebühren das Funding auffressen.",
     mReturn: "Bring die Rendite über 15 % p. a.",
@@ -255,7 +258,7 @@ const carryCopy = {
       "Vereinfachtes Modell: Funding auf den Nominalwert, keine Preisbewegung, Liquidation bei 0,5 % Maintenance Margin. Der simulierte Pfad ist erfunden und keine Prognose.",
   },
   en: {
-    title: "FUNDING CARRY · SPOT LONG + PERP SHORT",
+    title: "Funding with a long spot and short perpetual position",
     missions: "Try this",
     mFees: "Find a holding period where fees eat all the funding.",
     mReturn: "Push the return above 15% p.a.",

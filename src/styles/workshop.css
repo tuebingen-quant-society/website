@@ -5,37 +5,40 @@
 
 /* ------------------------------------------------ Chapter bar */
 
-/* One segment per module, each filled by its missions. It sticks under the
-   site header while the module scrolls by, so "where am I, how far am I"
-   is always one glance away. */
 .workshop-nav--bar {
   position: sticky;
   top: var(--header-h);
   z-index: 5;
-  margin: 0 calc(-1 * var(--gutter)) var(--space-6);
-  padding: var(--space-3) var(--gutter) var(--space-2);
-  border-bottom: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  margin-bottom: var(--space-5);
   background: var(--paper);
-  backdrop-filter: blur(12px) saturate(1.2);
-  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border-bottom: var(--border);
+  color: var(--ink-muted);
+  font-size: var(--fs-small);
+}
+
+.workshop-nav--bar select {
+  min-width: 0;
+  flex: 1;
+  max-width: 22rem;
+  height: 44px;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-weight: 600;
 }
 
 .workshop-nav__list {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-/* The article body spaces consecutive list items; the bar must not. */
-.article__body .workshop-nav__list li + li {
-  margin-top: 0;
-}
-
-.workshop-nav--bar .workshop-nav__list {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  gap: 6px;
 }
 
 .workshop-nav__item {
@@ -88,81 +91,6 @@
   text-overflow: ellipsis;
 }
 
-.workshop-nav__meter {
-  grid-column: 1 / -1;
-  position: relative;
-  height: 4px;
-  border-radius: var(--radius-pill);
-  background: var(--rule-strong);
-  overflow: hidden;
-  transition: box-shadow var(--dur) var(--ease);
-}
-
-.workshop-nav__meter > span {
-  position: absolute;
-  inset: 0;
-  background: var(--grad-accent);
-  transform-origin: left;
-  transition: transform var(--dur-slow) var(--ease-out);
-}
-
-.workshop-nav__item[aria-current="step"] .workshop-nav__meter {
-  box-shadow: 0 0 0 1px var(--ink-muted);
-}
-
-/* A finished module: the bar fills and catches the light once. */
-.workshop-nav__item.is-complete .workshop-nav__meter::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  transform: translateX(-100%);
-  animation: workshop-shine 1100ms var(--ease-out) 1;
-}
-
-@keyframes workshop-shine {
-  to {
-    transform: translateX(100%);
-  }
-}
-
-.workshop-nav__now {
-  margin-top: 2px;
-  font-size: var(--fs-small);
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.workshop-nav__now .tnum {
-  margin-right: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  font-weight: 500;
-  color: var(--accent);
-}
-
-/* Small screens: numbers and bars only, the current module named below. */
-@media (max-width: 719px) {
-  .workshop-nav--bar .workshop-nav__label {
-    display: none;
-  }
-
-  .workshop-nav--bar .workshop-nav__item {
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-
-  .workshop-nav--bar .workshop-nav__meter {
-    justify-self: stretch;
-  }
-}
-
-@media (min-width: 720px) {
-  .workshop-nav__now {
-    display: none;
-  }
-}
-
 /* Wide screens: the section list beside the text becomes the module list,
    and the bar above the text steps aside. */
 .article__rail:has(.workshop-nav) .article-outline {
@@ -194,8 +122,8 @@
 
 .workshop-nav--rail .workshop-nav__item {
   grid-template-columns: 22px minmax(0, 1fr);
-  min-height: 0;
-  padding: 7px 10px 8px 6px;
+  min-height: 44px;
+  padding: 6px;
   border-radius: var(--radius-sm);
   gap: 5px 10px;
 }
@@ -208,20 +136,8 @@
   background: var(--surface-2);
 }
 
-.workshop-nav--rail .workshop-nav__num {
-  width: 22px;
-  height: 22px;
-  border: 1px solid var(--rule-strong);
-  border-radius: 50%;
-}
-
-.workshop-nav--rail .workshop-nav__item[aria-current="step"] .workshop-nav__num {
-  border-color: var(--accent);
+.workshop-nav--rail [aria-current="step"] .workshop-nav__num {
   color: var(--accent);
-}
-
-.workshop-nav--rail .workshop-nav__item.is-complete .workshop-nav__num {
-  border-color: var(--up);
 }
 
 .workshop-nav--rail .workshop-nav__label {
@@ -231,15 +147,6 @@
 
 .workshop-nav--rail .workshop-nav__item[aria-current="step"] .workshop-nav__label {
   font-weight: 600;
-}
-
-.workshop-nav--rail .workshop-nav__meter {
-  grid-column: 2;
-  height: 2px;
-}
-
-.workshop-nav--rail .workshop-nav__item[aria-current="step"] .workshop-nav__meter {
-  box-shadow: none;
 }
 
 .workshop-nav .sr-only,
@@ -254,47 +161,8 @@
 
 /* ------------------------------------------------ Module */
 
-.workshop {
-  scroll-margin-top: var(--header-h);
-}
-
-@media (min-width: 1200px) {
-  .article--wide .workshop {
-    scroll-margin-top: calc(var(--header-h) + var(--space-6));
-  }
-}
-
-.workshop-module {
-  animation: workshop-enter 380ms var(--ease-out);
-}
-
-@keyframes workshop-enter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 .workshop-module > * + * {
   margin-top: var(--space-5);
-}
-
-.workshop-module__kicker {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  color: var(--ink-subtle);
-}
-
-.workshop-module__kicker > :first-child {
-  color: var(--accent);
 }
 
 .article__body .workshop-module > h2 {
@@ -304,7 +172,9 @@
 }
 
 .article__body .workshop-module > h2 + p {
-  font-size: var(--fs-lead);
+  font-size: 1.06rem;
+  max-width: 68ch;
+  margin-top: var(--space-2);
   color: var(--ink-muted);
 }
 
@@ -472,7 +342,7 @@
 .workshop-summary__bar > span {
   position: absolute;
   inset: 0;
-  background: var(--grad-accent);
+  background: var(--accent);
   transform-origin: left;
   transition: transform var(--dur-slow) var(--ease-out);
 }
@@ -485,34 +355,30 @@
 
 /* ------------------------------------------------ Glossary terms */
 
-/* "**Term** definition" list items, set as a grid of small cards: the four
-   words a module needs, without a paragraph around them. */
 .article__body .terms ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-  gap: var(--space-2);
   padding: 0;
   list-style: none;
 }
 
 .article__body .terms li {
   margin: 0;
-  padding: var(--space-3) var(--space-4);
-  border: var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding-block: var(--space-3);
+  border-top: var(--border);
   font-size: var(--fs-small);
-  line-height: 1.55;
   color: var(--ink-muted);
 }
 
 .article__body .terms li strong {
   display: block;
-  margin-bottom: 2px;
-  font-family: var(--font-display);
-  font-size: var(--fs-lead);
-  font-weight: 400;
   color: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .article__body .terms li {
+    display: grid;
+    grid-template-columns: 28% 1fr;
+    gap: var(--space-3);
+  }
 }
 
 /* ------------------------------------------------ Takeaways */

@@ -13,7 +13,7 @@ type Question = {
   prompt: string;
   options: string[];
   answer: number;
-  why: string;
+  why: React.ReactNode;
 };
 
 const questions: Record<Locale, Question[]> = {
@@ -22,7 +22,7 @@ const questions: Record<Locale, Question[]> = {
       prompt: "Spot steht bei 100, der Zins bei 4 % p. a. Wo sollte ein Future mit einem Jahr Laufzeit ungefähr notieren?",
       options: ["96", "100", "104", "Kommt auf die Erwartung des Marktes an"],
       answer: 2,
-      why: "Cost of Carry: F ≈ S · e^(rT) ≈ 104,08. Notiert er deutlich höher, kaufst du Spot und verkaufst den Future; die Erwartung des Marktes spielt dafür keine Rolle.",
+      why: <>Cost of Carry: F ≈ S · e<sup>rT</sup> ≈ 104,08. Notiert er deutlich höher, kaufst du Spot und verkaufst den Future; die Erwartung des Marktes spielt dafür keine Rolle.</>,
     },
     {
       prompt: "Du hast einen Long Call mit Strike 100 für eine Prämie von 6 gekauft. Wo liegt dein Break-even?",
@@ -72,7 +72,7 @@ const questions: Record<Locale, Question[]> = {
       prompt: "Spot is at 100, the rate is 4% p.a. Roughly where should a one-year future trade?",
       options: ["96", "100", "104", "It depends on what the market expects"],
       answer: 2,
-      why: "Cost of carry: F ≈ S · e^(rT) ≈ 104.08. If it trades clearly higher, you buy spot and sell the future; market expectations play no role in that.",
+      why: <>Cost of carry: F ≈ S · e<sup>rT</sup> ≈ 104.08. If it trades clearly higher, you buy spot and sell the future; market expectations play no role in that.</>,
     },
     {
       prompt: "You bought a long call with strike 100 for a premium of 6. Where is your break-even?",
@@ -121,7 +121,7 @@ const questions: Record<Locale, Question[]> = {
 
 const quizCopy = {
   de: {
-    title: "ABSCHLUSS-CHECK · 8 FRAGEN",
+    title: "Abschlussquiz mit 8 Fragen",
     missions: "Aufgaben",
     mAll: "Beantworte alle acht Fragen.",
     mGood: "Schaff mindestens sechs richtig.",
@@ -137,7 +137,7 @@ const quizCopy = {
     jump: (n: number) => `Zu Frage ${n}`,
   },
   en: {
-    title: "FINAL CHECK · 8 QUESTIONS",
+    title: "Final quiz with 8 questions",
     missions: "Try this",
     mAll: "Answer all eight questions.",
     mGood: "Get at least six right.",

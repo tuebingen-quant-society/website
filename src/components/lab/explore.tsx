@@ -94,13 +94,13 @@ const quirks: Record<Locale, Quirk[]> = {
 
 const mapCopy = {
   de: {
-    title: "KRYPTO · SECHS EIGENHEITEN",
+    title: "Sechs Besonderheiten der Kryptomärkte",
     missions: "Aufgaben",
     mAll: "Öffne alle sechs Eigenheiten.",
     pick: "Eigenheit wählen",
   },
   en: {
-    title: "CRYPTO · SIX QUIRKS",
+    title: "Six features of crypto markets",
     missions: "Try this",
     mAll: "Open all six quirks.",
     pick: "Pick a quirk",
@@ -288,7 +288,7 @@ const strategyText: Record<Locale, Record<string, StrategyText>> = {
 
 const explorerCopy = {
   de: {
-    title: "STRATEGIEKARTE · WO QUANTS IN KRYPTO VERDIENEN",
+    title: "Quantitative Strategien für Kryptomärkte",
     missions: "Aufgaben",
     mThree: "Vergleich drei Strategien auf der Karte.",
     mAll: "Sieh dir alle neun an.",
@@ -302,7 +302,7 @@ const explorerCopy = {
     pick: "Strategie wählen",
   },
   en: {
-    title: "STRATEGY MAP · WHERE QUANTS EARN IN CRYPTO",
+    title: "Quantitative strategies in crypto markets",
     missions: "Try this",
     mThree: "Compare three strategies on the map.",
     mAll: "Look at all nine.",

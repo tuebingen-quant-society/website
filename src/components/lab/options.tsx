@@ -70,7 +70,7 @@ const strategies: Record<StrategyId, (strike: number) => Leg[]> = {
 
 const payoffCopy = {
   de: {
-    title: "PAYOFF-LABOR · BASISWERT 100",
+    title: "Auszahlungsprofile bei einem Basiswert von 100",
     missions: "Aufgaben",
     mDrag: "Zieh den Strike K direkt im Diagramm.",
     mStraddle: "Finde die Strategie, die bei Crash und Rally gewinnt.",
@@ -116,7 +116,7 @@ const payoffCopy = {
       "Prämien nach Black-Scholes mit Zins 0. Ein Kontrakt bezieht sich hier auf eine Einheit des Basiswerts.",
   },
   en: {
-    title: "PAYOFF LAB · UNDERLYING 100",
+    title: "Option payoffs at a spot price of 100",
     missions: "Try this",
     mDrag: "Drag the strike K right on the chart.",
     mStraddle: "Find the strategy that wins in a crash and in a rally.",
@@ -229,18 +229,6 @@ export function PayoffLab({ lang = "de" }: { lang?: Locale }) {
           label: t.names[id],
         }))}
       />
-      <div className="lab__legs-row">
-        <ul className="lab__legs" role="list">
-          {legs.map((leg) => (
-            <li key={`${leg.kind}${leg.kind === "spot" ? "" : leg.strike}`} className={leg.quantity < 0 ? "is-short" : "is-long"}>
-              <span className="tnum">{leg.quantity > 0 ? "+1" : "−1"}</span>{" "}
-              {t.legs[leg.kind]}
-              {leg.kind === "spot" ? null : <span className="tnum"> K {leg.strike}</span>}
-            </li>
-          ))}
-        </ul>
-        <p className="lab__note">{t.notes[strategy]}</p>
-      </div>
       <Plot
         title={`${t.names[strategy]}: ${t.expiry}`}
         series={[
@@ -266,6 +254,18 @@ export function PayoffLab({ lang = "de" }: { lang?: Locale }) {
           { x: SPOT, label: "S₀" },
         ]}
       />
+      <div className="lab__legs-row">
+        <ul className="lab__legs" role="list">
+          {legs.map((leg) => (
+            <li key={`${leg.kind}${leg.kind === "spot" ? "" : leg.strike}`} className={leg.quantity < 0 ? "is-short" : "is-long"}>
+              <span className="tnum">{leg.quantity > 0 ? "+1" : "−1"}</span>{" "}
+              {t.legs[leg.kind]}
+              {leg.kind === "spot" ? null : <span className="tnum"> K {leg.strike}</span>}
+            </li>
+          ))}
+        </ul>
+        <p className="lab__note">{t.notes[strategy]}</p>
+      </div>
       <div className="lab__toolbar">
         <PlayButton
           label={decayed ? t.decayAgain : t.decay}
@@ -318,7 +318,7 @@ type MetricId = "price" | "delta" | "gamma" | "vega" | "theta";
 
 const pricerCopy = {
   de: {
-    title: "BLACK-SCHOLES · EUROPÄISCHE OPTION",
+    title: "Europäische Optionen mit Black-Scholes bewerten",
     missions: "Aufgaben",
     mDelta: "Bring das Delta des Calls auf 0,50.",
     mGamma: "Zeig Gamma an und verkürz die Laufzeit auf eine Woche.",
@@ -347,7 +347,7 @@ const pricerCopy = {
     hint: "Zieh S oder K",
   },
   en: {
-    title: "BLACK-SCHOLES · EUROPEAN OPTION",
+    title: "Pricing European options with Black-Scholes",
     missions: "Try this",
     mDelta: "Get the call's delta to 0.50.",
     mGamma: "Show gamma and shorten expiry to one week.",
@@ -495,11 +495,14 @@ export function OptionPricer({ lang = "de" }: { lang?: Locale }) {
         height={240}
       />
 
-      <p className="lab__note">{t.parity}</p>
-      <Stats>
-        <Stat raw label={t.parityLeft} value={signed(lang, bs.call - bs.put, 4)} />
-        <Stat raw label={t.parityRight} value={signed(lang, spot - strike * Math.exp(-rate * years), 4)} />
-      </Stats>
+      <details className="lab__extra">
+        <summary>{lang === "de" ? "Put-Call-Parität" : "Put-call parity"}</summary>
+        <p className="lab__note">{t.parity}</p>
+        <Stats>
+          <Stat raw label={t.parityLeft} value={signed(lang, bs.call - bs.put, 4)} />
+          <Stat raw label={t.parityRight} value={signed(lang, spot - strike * Math.exp(-rate * years), 4)} />
+        </Stats>
+      </details>
     </Lab>
   );
 }
@@ -508,7 +511,7 @@ export function OptionPricer({ lang = "de" }: { lang?: Locale }) {
 
 const mcCopy = {
   de: {
-    title: "MONTE CARLO · CALL, SPOT 100, 30 TAGE",
+    title: "Monte-Carlo-Simulation für einen 30-Tage-Call bei Spot 100",
     missions: "Aufgaben",
     mRun: "Starte eine Simulation.",
     mAgain: "Simulier noch einmal: Wie stark wackelt die Schätzung?",
@@ -533,7 +536,7 @@ const mcCopy = {
       "Endkurse aus geometrischer Brownscher Bewegung, Zins 4 %. Die Schätzung ist der Mittelwert der abgezinsten Auszahlungen; der Trichter zeigt, wie der Fehler mit 1/√N schrumpft.",
   },
   en: {
-    title: "MONTE CARLO · CALL, SPOT 100, 30 DAYS",
+    title: "Monte Carlo pricing for a 30-day call at spot 100",
     missions: "Try this",
     mRun: "Run a simulation.",
     mAgain: "Simulate again: how much does the estimate wobble?",

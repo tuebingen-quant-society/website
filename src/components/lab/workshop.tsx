@@ -60,18 +60,16 @@ export function useWorkshop() {
 const copy = {
   de: {
     nav: "Module",
-    module: (n: number, total: number) => `Modul ${n} von ${total}`,
     missions: (done: number, total: number) => `${done} von ${total} Aufgaben`,
     next: "Weiter",
     back: "Zurück",
-    complete: "Modul geschafft. Alle Aufgaben erledigt.",
+    complete: "Alle Aufgaben erledigt.",
     progress: "Fortschritt",
     reset: "Fortschritt zurücksetzen",
     total: (done: number, total: number) => `${done} von ${total} Aufgaben im ganzen Workshop`,
   },
   en: {
     nav: "Modules",
-    module: (n: number, total: number) => `Module ${n} of ${total}`,
     missions: (done: number, total: number) => `${done} of ${total} missions`,
     next: "Next",
     back: "Back",
@@ -265,11 +263,27 @@ function progressOf(state: WorkshopState, module: string) {
 function WorkshopNav({ variant }: { variant: "bar" | "rail" }) {
   const state = useContext(WorkshopContext)!;
   const t = copy[state.lang];
-  const index = state.modules.findIndex((m) => m.id === state.active);
+  if (variant === "bar") {
+    return (
+      <nav className="workshop-nav workshop-nav--bar" aria-label={t.nav}>
+        <select
+          aria-label={t.nav}
+          value={state.active}
+          onChange={(event) => state.go(event.target.value)}
+        >
+          {state.modules.map((module, i) => (
+            <option key={module.id} value={module.id}>
+              {i + 1}. {module.label}{progressOf(state, module.id).ratio === 1 ? " ✓" : ""}
+            </option>
+          ))}
+        </select>
+      </nav>
+    );
+  }
 
   return (
-    <nav className={`workshop-nav workshop-nav--${variant}`} aria-label={t.nav}>
-      {variant === "rail" ? <p className="workshop-nav__title">{t.nav}</p> : null}
+    <nav className="workshop-nav workshop-nav--rail" aria-label={t.nav}>
+      <p className="workshop-nav__title">{t.nav}</p>
       <ol className="workshop-nav__list" role="list">
         {state.modules.map((module, i) => {
           const progress = progressOf(state, module.id);
@@ -293,9 +307,6 @@ function WorkshopNav({ variant }: { variant: "bar" | "rail" }) {
                   )}
                 </span>
                 <span className="workshop-nav__label">{module.label}</span>
-                <span className="workshop-nav__meter" aria-hidden="true">
-                  <span style={{ transform: `scaleX(${progress.ratio})` }} />
-                </span>
                 {progress.total ? (
                   <span className="sr-only">{`, ${t.missions(progress.done, progress.total)}`}</span>
                 ) : null}
@@ -304,14 +315,6 @@ function WorkshopNav({ variant }: { variant: "bar" | "rail" }) {
           );
         })}
       </ol>
-      {variant === "bar" ? (
-        <p className="workshop-nav__now" aria-hidden="true">
-          <span className="tnum">
-            {index + 1}/{state.modules.length}
-          </span>{" "}
-          {state.modules[index]?.label}
-        </p>
-      ) : null}
     </nav>
   );
 }
@@ -333,12 +336,6 @@ export function Module({ id, children }: { id: string; children: ReactNode }) {
   return (
     <ModuleContext.Provider value={id}>
       <section className="workshop-module" data-module={id} hidden={!active}>
-        <p className="workshop-module__kicker">
-          <span>{t.module(index + 1, state.modules.length)}</span>
-          {progress.total ? (
-            <span className="tnum">{t.missions(progress.done, progress.total)}</span>
-          ) : null}
-        </p>
         {children}
         {complete ? (
           <p className="workshop-module__complete" role="status">

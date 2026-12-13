@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n";
 
 const team = [
-  { name: "Armin", photo: null },
+  { name: "Armin", photo: "/team/armin.webp" },
   { name: "Sebastian", photo: "/team/sebastian.webp" },
   { name: "Rana", photo: "/team/rana.webp" },
   { name: "Maurice", photo: null },

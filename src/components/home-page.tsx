@@ -89,8 +89,6 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <AlumniSection locale={locale} />
-
       <section className="section" id="partner" aria-labelledby="partner-headline">
         <div className="section__inner">
           <div className="partner__body">
@@ -152,6 +150,8 @@ export async function HomePage({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+
+      <AlumniSection locale={locale} />
     </>
   );
 }

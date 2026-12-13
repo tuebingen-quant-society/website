@@ -48,6 +48,15 @@
   --shadow-2: 0 10px 30px -12px rgba(0, 0, 0, 0.7);
   --shadow-3: 0 28px 70px -20px rgba(0, 0, 0, 0.85);
 
+  /* Atmospheric layers adapt independently from readable surfaces. */
+  --hero-glow-a: rgba(224, 46, 80, 0.26);
+  --hero-glow-b: rgba(64, 106, 255, 0.16);
+  --hero-halo: rgba(224, 46, 80, 0.16);
+  --hero-scrim-strong: rgba(5, 7, 12, 0.86);
+  --hero-scrim-soft: rgba(5, 7, 12, 0.28);
+  --hero-scrim-edge: rgba(5, 7, 12, 0.6);
+  --hero-scrim-vertical: rgba(5, 7, 12, 0.55);
+
   /* Typography */
   --font-display: "Newsreader Variable", Georgia, "Times New Roman", serif;
   --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -118,6 +127,14 @@
   --shadow-1: 0 1px 2px rgba(24, 33, 48, 0.12);
   --shadow-2: 0 10px 30px -12px rgba(24, 33, 48, 0.24);
   --shadow-3: 0 28px 70px -20px rgba(24, 33, 48, 0.3);
+
+  --hero-glow-a: rgba(185, 31, 66, 0.12);
+  --hero-glow-b: rgba(64, 106, 255, 0.08);
+  --hero-halo: rgba(185, 31, 66, 0.09);
+  --hero-scrim-strong: rgba(247, 248, 251, 0.9);
+  --hero-scrim-soft: rgba(247, 248, 251, 0.42);
+  --hero-scrim-edge: rgba(247, 248, 251, 0.72);
+  --hero-scrim-vertical: rgba(247, 248, 251, 0.62);
 }
 
 @media (min-width: 768px) {

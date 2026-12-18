@@ -6,7 +6,7 @@ export const metadata = pageMetadata(
   "en",
   "impressum",
   "Legal notice",
-  "Legal notice of the Tübingen Quant Society.",
+  "Legal notice of the Tübingen Quant Society e.V.",
 );
 
 export default function Page() {

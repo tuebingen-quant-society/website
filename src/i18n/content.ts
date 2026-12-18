@@ -130,16 +130,16 @@ export const content: Record<Locale, SiteContent> = {
   de: {
     meta: {
       titel:
-        "Tübingen Quant Society — Quantitative Finance an der Universität Tübingen",
+        "Tübingen Quant Society e.V. — Quantitative Finance an der Universität Tübingen",
       beschreibung:
         "Studentische Initiative im Aufbau: Quantitative Finance, algorithmisches Trading und Machine Learning an der Uni Tübingen. Offen für alle Studiengänge, Vorkenntnisse brauchst du keine.",
       sprache: "de",
       ogLocale: "de_DE",
       og: {
-        eyebrow: ["Tübingen Quant Society", "Universität Tübingen"],
+        eyebrow: ["Tübingen Quant Society e.V.", "Universität Tübingen"],
         headline: "Quantitative Finance, algorithmisches Trading und Machine Learning.",
         byline: "Studentische Initiative im Aufbau. Offen für alle Studiengänge, Vorkenntnisse brauchst du keine.",
-        alt: "Tübingen Quant Society — Quantitative Finance an der Universität Tübingen",
+        alt: "Tübingen Quant Society e.V. — Quantitative Finance an der Universität Tübingen",
       },
     },
     skipLink: "Zum Inhalt springen",
@@ -261,16 +261,16 @@ export const content: Record<Locale, SiteContent> = {
   en: {
     meta: {
       titel:
-        "Tübingen Quant Society — Quantitative Finance at the University of Tübingen",
+        "Tübingen Quant Society e.V. — Quantitative Finance at the University of Tübingen",
       beschreibung:
         "A student initiative getting off the ground: quantitative finance, algorithmic trading and machine learning at the University of Tübingen. Open to every subject, no prior knowledge needed.",
       sprache: "en",
       ogLocale: "en_US",
       og: {
-        eyebrow: ["Tübingen Quant Society", "University of Tübingen"],
+        eyebrow: ["Tübingen Quant Society e.V.", "University of Tübingen"],
         headline: "Quantitative finance, algorithmic trading and machine learning.",
         byline: "A student initiative getting off the ground. Open to every subject, no prior knowledge needed.",
-        alt: "Tübingen Quant Society — quantitative finance at the University of Tübingen",
+        alt: "Tübingen Quant Society e.V. — quantitative finance at the University of Tübingen",
       },
     },
     skipLink: "Skip to content",

@@ -12,7 +12,7 @@ export const metadata = pageMetadata(
   "en",
   "members/credit-points",
   "Credit points",
-  "How work in the Tübingen Quant Society translates into credit points. Uni login required.",
+  "How work in the Tübingen Quant Society e.V. translates into credit points. Uni login required.",
   { noindex: true },
 );
 

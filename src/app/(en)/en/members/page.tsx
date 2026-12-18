@@ -12,7 +12,7 @@ export const metadata = pageMetadata(
   "en",
   "members",
   "Members",
-  "Members area of the Tübingen Quant Society. Uni login required.",
+  "Members area of the Tübingen Quant Society e.V. Uni login required.",
   { noindex: true },
 );
 

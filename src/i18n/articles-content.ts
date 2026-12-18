@@ -92,8 +92,8 @@ export const articlesContent: Record<Locale, ArticlesCopy> = {
     meta: {
       title: "Veröffentlichungen",
       description:
-        "Research-Notes, Workshop-Unterlagen und Artikel der Tübingen Quant Society. Frei zugänglich, ohne Login.",
-      cardAlt: "Vorschaubild einer Veröffentlichung der Tübingen Quant Society",
+        "Research-Notes, Workshop-Unterlagen und Artikel der Tübingen Quant Society e.V. Frei zugänglich, ohne Login.",
+      cardAlt: "Vorschaubild einer Veröffentlichung der Tübingen Quant Society e.V.",
     },
     headline: "Veröffentlichungen",
     lead: "Research-Notes, Workshop-Unterlagen und Artikel. Alles frei zugänglich, ohne Login.",
@@ -132,8 +132,8 @@ export const articlesContent: Record<Locale, ArticlesCopy> = {
     meta: {
       title: "Publications",
       description:
-        "Research notes, workshop handouts and articles from the Tübingen Quant Society. Freely available, no login required.",
-      cardAlt: "Preview card of a Tübingen Quant Society publication",
+        "Research notes, workshop handouts and articles from the Tübingen Quant Society e.V. Freely available, no login required.",
+      cardAlt: "Preview card of a Tübingen Quant Society e.V. publication",
     },
     headline: "Publications",
     lead: "Research notes, workshop handouts and articles. All of it freely available, no login required.",

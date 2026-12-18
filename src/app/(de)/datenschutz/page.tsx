@@ -6,7 +6,7 @@ export const metadata = pageMetadata(
   "de",
   "datenschutz",
   "Datenschutz",
-  "Datenschutzerklärung der Tübingen Quant Society.",
+  "Datenschutzerklärung der Tübingen Quant Society e.V.",
 );
 
 export default function Page() {

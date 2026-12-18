@@ -1,4 +1,4 @@
-# Tübingen Quant Society website
+# Tübingen Quant Society e.V. website
 
 Bilingual Next.js App Router site for [tuequant.de](https://tuequant.de), including a
 SAML 2.0 service-provider backend for university login.
@@ -38,7 +38,7 @@ Keep that origin stable after registering each entity:
 | Login endpoint | `https://tuequant.de/api/auth/saml/login` | `https://test.tuequant.de/api/auth/saml/login` |
 | Session endpoint | `https://tuequant.de/api/auth/saml/session` | `https://test.tuequant.de/api/auth/saml/session` |
 
-Both entities use the service name Tübingen Quant Society, SAML 2.0 HTTP-POST for
+Both entities use the service name Tübingen Quant Society e.V., SAML 2.0 HTTP-POST for
 the ACS, transient NameID, signed RSA-SHA256 AuthnRequests, and signing plus
 encryption metadata.
 

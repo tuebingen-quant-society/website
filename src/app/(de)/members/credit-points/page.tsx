@@ -12,7 +12,7 @@ export const metadata = pageMetadata(
   "de",
   "members/credit-points",
   "Credit Points",
-  "Wie sich Engagement in der Tübingen Quant Society als Credit Points anrechnen lässt. Zugang nur mit Uni-Login.",
+  "Wie sich Engagement in der Tübingen Quant Society e.V. als Credit Points anrechnen lässt. Zugang nur mit Uni-Login.",
   { noindex: true },
 );
 

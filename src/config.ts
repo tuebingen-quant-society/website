@@ -19,8 +19,12 @@ export const basePath = "/";
 export const site = "https://tuequant.de";
 
 /** Brand wordmark — identical in every language. */
+const name = "Tübingen Quant Society";
 export const wortmarke = {
-  lang: "Tübingen Quant Society",
+  /** Full name with legal form; used everywhere except the hero headline. */
+  lang: `${name} e.V.`,
+  /** Name without legal form; only the hero headline on the home page uses it. */
+  hero: name,
   kurz: "TQS",
 };
 

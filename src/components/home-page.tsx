@@ -30,7 +30,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
         <div className="hero__inner">
           <div className="hero__text">
             <h1 className="hero-headline" id="hero-headline">
-              {wortmarke.lang}
+              {wortmarke.hero}
             </h1>
             <p className="hero__subline lead">{hero.subline}</p>
             <div className="hero__ctas">

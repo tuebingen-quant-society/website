@@ -6,7 +6,7 @@ export const metadata = pageMetadata(
   "de",
   "impressum",
   "Impressum",
-  "Impressum der Tübingen Quant Society.",
+  "Impressum der Tübingen Quant Society e.V.",
 );
 
 export default function Page() {

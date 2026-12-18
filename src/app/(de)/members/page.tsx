@@ -12,7 +12,7 @@ export const metadata = pageMetadata(
   "de",
   "members",
   "Mitgliederbereich",
-  "Interner Bereich der Tübingen Quant Society. Zugang nur mit Uni-Login.",
+  "Interner Bereich der Tübingen Quant Society e.V. Zugang nur mit Uni-Login.",
   { noindex: true },
 );
 

@@ -224,7 +224,7 @@ export const content: Record<Locale, SiteContent> = {
     join: {
       headline: "Lust, dabei zu sein?",
       absatz:
-        "Wir suchen sowohl Leute, die einfach mitmachen wollen, als auch Leute, die beim Aufbau und bei der Vereinsgründung mit anpacken. Eine Rolle gibt es für fast alles: Events, Partnerschaften, Marketing, Finanzen, Community oder die Formate selbst. Termine und Materialien findest du im Mitgliederbereich.",
+        "Wir suchen sowohl Leute, die einfach mitmachen wollen, als auch Leute, die beim Aufbau mit anpacken. Eine Rolle gibt es für fast alles: Events, Partnerschaften, Marketing, Finanzen, Community oder die Formate selbst. Termine und Materialien findest du im Mitgliederbereich.",
       cta: "Mit Uni-Account anmelden",
       hinweis:
         "Für Studierende der Uni Tübingen. Dein Passwort bekommen wir nie zu sehen, das bleibt bei der Uni.",
@@ -355,7 +355,7 @@ export const content: Record<Locale, SiteContent> = {
     join: {
       headline: "Want to be part of it?",
       absatz:
-        "We're looking for people who just want to take part, and for people who want to help build this and get the society officially founded. There's a role for pretty much anything: events, partnerships, marketing, finances, community, or the sessions themselves. Dates and materials live in the members area.",
+        "We're looking for people who just want to take part, and for people who want to help build this. There's a role for pretty much anything: events, partnerships, marketing, finances, community, or the sessions themselves. Dates and materials live in the members area.",
       cta: "Sign in with your university account",
       hinweis:
         "For students at the University of Tübingen. We never see your password, it stays with the university.",

@@ -84,13 +84,23 @@ export const plotParams = {
 };
 
 /**
- * TODO §16.3 — legal notice per §5 DDG. As long as no registered association
- * (e.V.) exists, a natural person is responsible; a name and a postal
- * address valid for service of process are required. The site must not go
- * live publicly with these placeholders.
+ * Legal notice per §5 DDG. The society is a registered association (e.V.) and
+ * is represented by its board; each board member represents it alone.
+ *
+ * TODO §16.3 — a postal address valid for service of process is still
+ * missing. The site must not go live publicly with these placeholders.
  */
 export const impressum = {
-  verantwortlich: "TODO: Vor- und Nachname",
+  sitz: "Tübingen",
+  registergericht: "Amtsgericht Stuttgart",
+  registernummer: "VR 728144",
+  vorstand: [
+    { name: "Armin Burkhardt", rolle: { de: "Vorsitzender", en: "Chair" } },
+    {
+      name: "Sebastian Böhler",
+      rolle: { de: "stellvertretender Vorsitzender", en: "Deputy chair" },
+    },
+  ],
   strasse: "TODO: Straße und Hausnummer",
   ort: "TODO: PLZ und Ort",
   land: "Deutschland",

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { impressum, kontakt, wortmarke } from "@/config";
 import { localePath, type Locale } from "@/i18n";
 
@@ -14,7 +15,17 @@ export function LegalNotice({ locale }: { locale: Locale }) {
         <p>
           {wortmarke.lang}<br />
           A student initiative at the University of Tübingen<br />
+          Registered seat: {impressum.sitz}<br />
           {impressum.land}
+        </p>
+        <Heading>Board authorised to represent the association</Heading>
+        <Board locale="en" />
+        <p>Each board member is authorised to represent the association alone.</p>
+        <Heading>Register entry</Heading>
+        <p>
+          Entered in the register of associations (Vereinsregister)<br />
+          Register court: {impressum.registergericht}<br />
+          Register number: {impressum.registernummer}
         </p>
         <Heading>Contact</Heading>
         <Contact />
@@ -45,7 +56,17 @@ export function LegalNotice({ locale }: { locale: Locale }) {
       <p>
         {wortmarke.lang}<br />
         Studentische Initiative an der Universität Tübingen<br />
+        Sitz: {impressum.sitz}<br />
         {impressum.land}
+      </p>
+      <Heading>Vertretungsberechtigter Vorstand</Heading>
+      <Board locale="de" />
+      <p>Jedes Vorstandsmitglied vertritt den Verein einzeln.</p>
+      <Heading>Registereintrag</Heading>
+      <p>
+        Eintragung im Vereinsregister<br />
+        Registergericht: {impressum.registergericht}<br />
+        Registernummer: {impressum.registernummer}
       </p>
       <Heading>Kontakt</Heading>
       <Contact />
@@ -87,6 +108,19 @@ function LegalSection({ title, children }: { title: string; children: React.Reac
 
 function Heading({ children }: { children: React.ReactNode }) {
   return <h2 className="legal__titel">{children}</h2>;
+}
+
+function Board({ locale }: { locale: Locale }) {
+  return (
+    <p>
+      {impressum.vorstand.map((mitglied, i) => (
+        <Fragment key={mitglied.name}>
+          {i > 0 && <br />}
+          {mitglied.name} ({mitglied.rolle[locale]})
+        </Fragment>
+      ))}
+    </p>
+  );
 }
 
 function Contact() {

@@ -1,4 +1,4 @@
-import { datenschutz, kontakt } from "@/config";
+import { datenschutz, kontakt, wortmarke } from "@/config";
 import { localePath, type Locale } from "@/i18n";
 
 export function PrivacyPolicy({ locale }: { locale: Locale }) {
@@ -107,6 +107,7 @@ function Heading({ children }: { children: React.ReactNode }) {
 function Contact() {
   return (
     <p>
+      {wortmarke.lang}<br />
       <a className="link" href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a>
     </p>
   );
